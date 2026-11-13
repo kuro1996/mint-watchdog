@@ -61,11 +61,20 @@ Vercel (preferred):
 npx vercel --prod
 ```
 
-Set `NEXT_PUBLIC_API_URL` in the Vercel project settings to the public
-URL of the read-only API (the stdlib `server/api.py` needs its own host;
-the dashboard alone serves the UI and the demo fixtures). If you have no
-public API host yet, the dashboard still works — it shows STALE for live
-data and the demo examples.
+This needs a Vercel login. An anonymous temporary deploy is possible
+without an account (`npx vercel deploy --prod --temporary --yes`) —
+it lives ~1 hour and the CLI prints a claim link; claim it from the
+user's Vercel account to keep it, then set `NEXT_PUBLIC_API_URL` in the
+Vercel project settings to the public URL of the read-only API (the
+stdlib `server/api.py` needs its own host; the dashboard alone serves
+the UI and the demo fixtures). If you have no public API host yet, the
+dashboard still works — it shows STALE for live data and the demo
+examples.
+
+Note: Vercel refuses to deploy vulnerable Next.js versions — keep
+`next` on a patched release (15.5.29 as of 2026-11-14; `npm install
+next@15.5.29 eslint-config-next@15.5.29 react@19.2.1 react-dom@19.2.1`
+fixed the first deploy attempt, which 15.5.4 was rejected for).
 
 Alternative: any static/Node host that runs `npm run build && npm run
 start` (Cloudflare Pages needs the OpenNext adapter; plain Node hosting

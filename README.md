@@ -119,6 +119,8 @@ docs/                 DEMO.md (demo script), KIRO-USAGE.md
 
 Week 1 done (repo + `/.kiro` + port of the watchers/readers). Week 2
 done: Next.js dashboard in `app/` — production build verified locally,
-three pages curl-checked 200, live API reads verified. Deploy pending a
-user login (see `app/README.md`). Week 3: demo video + Devpost
-submission. See `.kiro/specs/mint-watchdog/tasks.md`.
+three pages curl-checked 200, live API reads verified. Deployed
+anonymously to a temporary Vercel URL (expires ~1h, claimable by the
+user — see `app/README.md`); a stable URL needs the user's own Vercel
+login + claim. Week 3: demo video + Devpost submission. See
+`.kiro/specs/mint-watchdog/tasks.md`.
