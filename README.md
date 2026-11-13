@@ -31,19 +31,56 @@ connects a wallet**.
    on receipt status `0x1`. The app does **not** call baw itself.
 5. **Store** — SQLite (`server/store/mintwatch.db`): leads,
    verifications, scores, alerts, holdings.
-6. **Read-only API** — `GET /health`, `GET /leads`, `GET /scores`.
-   No POST/PUT/DELETE routes exist by design.
+6. **Read-only API** — `GET /health`, `GET /leads`, `GET /leads/<contract>`,
+   `GET /holdings`, `GET /scores`. No POST/PUT/DELETE routes exist by
+   design.
 
-## Run locally (Week 1)
+## What it does (Week 2 — dashboard)
+
+Next.js App Router + Tailwind in `app/` (see `app/README.md`). It
+consumes exactly the read-only API above
+(`NEXT_PUBLIC_API_URL`, default `http://localhost:8000`).
+
+- `/` — live lead feed, newest first, source + time + link to the
+  original post; status badges; an alert banner when a candidate is
+  VERIFIED FREE + rubric PASS + free supply and quota left; the gas
+  widget. Polls every 60 s; shows last-checked time and STALE when the
+  API is unreachable.
+- `/candidate/[contract]` — on-chain verification panel, rubric
+  breakdown with per-deduction reasons and Hard Cap 40 flag, and the
+  preview-clean display with the FCFS warning (preview tokenId is only
+  a prediction; the real tokenId comes from the receipt Transfer log).
+- `/holdings` — held NFTs/tokens with lock status; "no verified floor"
+  wherever no price is verified.
+- **Demo fixtures** — the three real mints from the spec (Lumen #1500,
+  Zeroday #169, TEGONG +10,000,000 MIAO) are built in as clearly
+  labelled `DEMO EXAMPLE` data, separate from live API data. The Lumen
+  demo score (48 PASS) is the exact output of the rubric scorer for the
+  evidence on file; the Zeroday (≈71) and TEGONG (≈65) totals are the
+  approximate results recorded 2026-11-13 and are labelled as such.
+- **Gas widget** — read-only BNB balance for a user-pasted address
+  (public BSC RPC), last-mint gas estimate (195,342 gas, Lumen Case 6),
+  low-balance warning. No transaction, no wallet connect, no signing.
+
+## Run locally (Week 1 + Week 2)
 
 ```bash
 # from the repo root
-python3 -m unittest discover -s tests -t . -v   # 39 tests, must all pass
+python3 -m unittest discover -s tests -t .   # 47 tests, must all pass
 
 python3 server/main.py --no-network   # report DB state only (no network)
 python3 server/main.py                # full pass: ingest -> verify -> score -> store
 python3 server/api.py --port 8000     # read-only API on http://127.0.0.1:8000
+
+# in a second terminal — the dashboard
+cd app && npm install && npm run build && npm run start   # http://localhost:3000
+# or: npm run dev   (development server, same port)
 ```
+
+Deploy: `npx vercel --prod` from `app/` (set `NEXT_PUBLIC_API_URL` in
+the Vercel project to the public URL of the read-only API; the dashboard
+alone serves the UI + demo fixtures). Any plain Node host that runs
+`npm run build && npm run start` works too. See `app/README.md`.
 
 Requirements: Python 3.12, `pycryptodome` (Keccak-256 only — stdlib
 hashlib has SHA3-256, which is **not** Keccak). Everything else is
@@ -66,7 +103,7 @@ stdlib; no FastAPI in Week 1 (see `server/requirements.txt`).
 
 ```
 .kiro/                 Kiro specs, steering, hooks, agents, MCP settings
-app/                  Week 2 placeholder (Next.js dashboard)
+app/                  Week 2 Next.js dashboard (feed, candidate, holdings, gas widget)
 server/
   ingest/             X + Telegram public-page readers
   verify/             BSC RPC (multi-endpoint), Sourcify, on-chain probe
@@ -74,11 +111,14 @@ server/
   store/              SQLite (mintwatch.db, gitignored)
   main.py             ingest -> verify -> score -> store pipeline
   api.py              read-only HTTP API (stdlib http.server)
-tests/                39 unit tests (scorer, RPC fallback, preview, store, ingest)
+tests/                47 unit tests (scorer, RPC fallback, preview, store, ingest, API)
 docs/                 DEMO.md (demo script), KIRO-USAGE.md
 ```
 
 ## Status
 
-Week 1 done (repo + `/.kiro` + port of the watchers/readers). Week 2:
-Next.js dashboard (`app/`) + deploy. See `.kiro/specs/mint-watchdog/tasks.md`.
+Week 1 done (repo + `/.kiro` + port of the watchers/readers). Week 2
+done: Next.js dashboard in `app/` — production build verified locally,
+three pages curl-checked 200, live API reads verified. Deploy pending a
+user login (see `app/README.md`). Week 3: demo video + Devpost
+submission. See `.kiro/specs/mint-watchdog/tasks.md`.

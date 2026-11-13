@@ -176,13 +176,89 @@ def add_holding(conn, contract, token_id=None, name=None, locked=None,
     conn.commit()
 
 
+def list_holdings(conn):
+    """All recorded holdings (for the dashboard holdings view)."""
+    rows = conn.execute(
+        "SELECT contract, token_id, name, locked, floor_note"
+        " FROM holdings ORDER BY id DESC"
+    ).fetchall()
+    return [
+        {
+            "contract": r[0], "token_id": r[1], "name": r[2],
+            "locked": None if r[3] is None else bool(r[3]),
+            "floor_note": r[4],
+        }
+        for r in rows
+    ]
+
+
+def get_lead_detail(conn, contract):
+    """One lead with its latest verification and latest score, or None.
+
+    Returned score includes per-category numbers plus the reasons and
+    missing-field lists (parsed from JSON), so the dashboard candidate
+    page can show the full rubric breakdown without a second call.
+    """
+    row = conn.execute(
+        "SELECT id, contract, name, source, source_url, first_seen, status"
+        " FROM leads WHERE contract = ?",
+        (contract.lower(),),
+    ).fetchone()
+    if row is None:
+        return None
+    lead_id = row[0]
+    ver = conn.execute(
+        "SELECT checked_at, sourcify, total_supply, free_left, quota_left,"
+        " mint_price, paused, owner, status FROM verifications"
+        " WHERE lead_id = ? ORDER BY id DESC LIMIT 1",
+        (lead_id,),
+    ).fetchone()
+    sc = conn.execute(
+        "SELECT scored_at, total, security, investor_protection,"
+        " anti_manipulation, transparency, market_viability, verdict,"
+        " hard_cap, reasons, missing FROM scores"
+        " WHERE lead_id = ? ORDER BY id DESC LIMIT 1",
+        (lead_id,),
+    ).fetchone()
+    detail = {
+        "id": row[0], "contract": row[1], "name": row[2], "source": row[3],
+        "source_url": row[4], "first_seen": row[5], "status": row[6],
+        "verification": None, "score": None,
+    }
+    if ver is not None:
+        detail["verification"] = {
+            "checked_at": ver[0], "sourcify": ver[1],
+            "total_supply": ver[2], "free_left": ver[3],
+            "quota_left": ver[4], "mint_price": ver[5],
+            "paused": None if ver[6] is None else bool(ver[6]),
+            "owner": ver[7], "status": ver[8],
+        }
+    if sc is not None:
+        detail["score"] = {
+            "scored_at": sc[0], "total": sc[1],
+            "categories": {
+                "security": sc[2], "investor_protection": sc[3],
+                "anti_manipulation": sc[4], "transparency": sc[5],
+                "market_viability": sc[6],
+            },
+            "verdict": sc[7], "hard_cap_applied": bool(sc[8]),
+            "reasons": json.loads(sc[9] or "[]"),
+            "missing": json.loads(sc[10] or "[]"),
+        }
+    return detail
+
+
 def list_leads(conn):
     """Leads with their latest verification + score (for the API/dashboard)."""
     rows = conn.execute(
         "SELECT l.id, l.contract, l.name, l.source, l.source_url,"
         " l.first_seen, l.status,"
         " (SELECT total FROM scores WHERE lead_id = l.id ORDER BY id DESC LIMIT 1),"
-        " (SELECT verdict FROM scores WHERE lead_id = l.id ORDER BY id DESC LIMIT 1)"
+        " (SELECT verdict FROM scores WHERE lead_id = l.id ORDER BY id DESC LIMIT 1),"
+        " (SELECT free_left FROM verifications WHERE lead_id = l.id"
+        "  ORDER BY id DESC LIMIT 1),"
+        " (SELECT quota_left FROM verifications WHERE lead_id = l.id"
+        "  ORDER BY id DESC LIMIT 1)"
         " FROM leads l ORDER BY l.id DESC"
     ).fetchall()
     return [
@@ -190,6 +266,7 @@ def list_leads(conn):
             "id": r[0], "contract": r[1], "name": r[2], "source": r[3],
             "source_url": r[4], "first_seen": r[5], "status": r[6],
             "score_total": r[7], "score_verdict": r[8],
+            "free_left": r[9], "quota_left": r[10],
         }
         for r in rows
     ]
