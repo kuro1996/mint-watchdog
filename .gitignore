@@ -1,0 +1,19 @@
+# Mint Watchdog .gitignore
+# .kiro is deliberately NOT ignored (Kiroween requires it at the repo root).
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime data (never committed): the SQLite database and any local run logs.
+server/store/mintwatch.db
+server/store/*.db
+*.log
+
+# Local environment / editor noise.
+.env
+.DS_Store
+.vscode/
+.idea/
