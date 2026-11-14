@@ -48,8 +48,9 @@ and safe to mint? — is manual, slow, and easy to get wrong.
    "exhausted".
 3. **Score** — the 100-point rubric as pure code (Security 30, Investor
    Protection 25, Anti-Manipulation 20, Transparency 15, Market
-   Viability 10). Drainable Escrow + Blocked Transfers → Hard Cap 40,
-   AVOID. Missing data → NEEDS HUMAN. Nothing is guessed.
+   Viability 10). Drainable Escrow → Hard Cap 40,
+   AVOID (hardened 2026-11-14: drainable alone is enough, blocked
+   transfers no longer required). Missing data → NEEDS HUMAN. Nothing is guessed.
 4. **Receipt lesson, encoded** — a win counts only on receipt status
    0x1 plus the token proven in the wallet; the real tokenId comes only
    from the receipt Transfer log, never from a preview (Lumen #1500 and
@@ -75,10 +76,12 @@ and safe to mint? — is manual, slow, and easy to get wrong.
   the dashboard only ever reports the tokenId from the receipt.
 - Flaky public RPCs: every read retries across endpoints and degrades to
   STALE instead of lying.
-- The rubric's hard cap: drainable escrow alone still passes at 69 — the
-  cap only fires with blocked transfers too. That is faithful to the
-  rubric as specified, and it is flagged openly as a decision for the
-  submission rather than hidden.
+- The rubric's hard cap: drainable escrow alone used to pass at 69
+  (90 on an otherwise-clean base) — the cap only fired with blocked
+  transfers too. Decided 2026-11-14: drainable alone now caps at 40,
+  AVOID. This is stricter than the standing rubric the dashboard is
+  based on (which requires drainable + blocked); the stricter rule is
+  documented in the scorer (`server/score/rubric.py`), not hidden.
 
 ## Accomplishments we're proud of
 
@@ -102,7 +105,8 @@ and safe to mint? — is manual, slow, and easy to get wrong.
 - Public host for the read-only API so the feed is live instead of demo.
 - More lead sources (agentidhub, other public channels) under the same
   verify-then-report rules.
-- A decision on the drainable-escrow-alone case (currently PASS 69).
+- The drainable-escrow-alone case is now decided (2026-11-14): drainable
+  alone caps at 40, AVOID — see Challenges above.
 
 ## Built with
 
@@ -126,4 +130,5 @@ requested via the Kiroween process; exact credit usage to be recorded in
       yet published — user-side)
 - [ ] Text description (this draft)
 - [ ] Kiro-usage write-up (`docs/KIRO-USAGE.md`, credits to fill in)
-- [ ] Open decision: drainable-escrow-alone PASS 69 — keep or harden to AVOID
+- [x] Open decision resolved 2026-11-14: drainable-escrow-alone hardened
+      to AVOID (capped at 40)

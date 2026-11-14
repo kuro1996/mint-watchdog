@@ -193,7 +193,7 @@ export default async function CandidatePage({
                 {score.verdict}
               </strong>
               {score.hard_cap_applied &&
-                " — Hard Cap 40: Drainable Escrow + Blocked Transfers. AVOID = do not mint or buy, even if free."}
+                " — Hard Cap 40: Drainable Escrow. AVOID = do not mint or buy, even if free."}
             </p>
             {score.reasons.length > 0 && (
               <div>

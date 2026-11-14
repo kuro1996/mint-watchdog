@@ -15,7 +15,7 @@ mint, claim, sell, sign, or spend anything.
 | Transparency (open code documenting risks, non-anonymous team, independent audit) | 15 |
 | Market Viability (WBNB liquidity, paid shares sold, market price) | 10 |
 
-**Hard Cap 40:** Drainable Escrow AND Blocked Transfers → total capped at
+**Hard Cap 40:** Drainable Escrow → total capped at
 40 regardless of other scores. **Verdict AVOID** (score at/below the hard
 cap, reference 38/100) → JANGAN SETOR DANA — do not buy/mint, even free.
 

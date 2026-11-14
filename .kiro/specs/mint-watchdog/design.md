@@ -28,7 +28,7 @@ Public lead sources (no login)
   Score (100-point rubric, as code — see rubric-scorer spec)
     Security 30 / Investor Protection 25 / Anti-Manipulation 20 /
     Transparency 15 / Market Viability 10. Hard Cap 40
-    (Drainable Escrow + Blocked Transfers) → AVOID.
+    (Drainable Escrow) → AVOID.
     Uncomputable score → NEEDS HUMAN, never a guess.
         │
         ▼

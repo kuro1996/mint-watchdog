@@ -21,8 +21,9 @@ connects a wallet**.
    **STALE**, never "exhausted".
 3. **Score** — the 100-point rubric as pure code (Security 30, Investor
    Protection 25, Anti-Manipulation 20, Transparency 15, Market
-   Viability 10). Drainable Escrow + Blocked Transfers → **Hard Cap 40,
-   AVOID**. Missing data → **NEEDS HUMAN**. Nothing is guessed.
+   Viability 10). Drainable Escrow → **Hard Cap 40,
+   AVOID** (hardened 2026-11-14: drainable alone is enough, blocked
+   transfers no longer required). Missing data → **NEEDS HUMAN**. Nothing is guessed.
 4. **Preview rules** — the baw preview pitfalls are encoded as code
    (`server/score/preview.py`): clean fields live under
    `data.simulationResult`, risks is a dict, `balanceChanges` uses

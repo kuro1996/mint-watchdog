@@ -72,7 +72,7 @@ except the market numbers, which are also just `missing`.
 
 ```
 total = sum of the 5 categories
-if drainable_escrow is True and blocked_transfers is True:
+if drainable_escrow is True:
     total = min(total, 40)
     hard_cap_applied = True
     verdict = AVOID
@@ -85,7 +85,7 @@ else:
 total = clamp(total, 0, 100)
 ```
 
-Why this order: a positively confirmed Drainable Escrow + Blocked Transfers
+Why this order: a positively confirmed Drainable Escrow
 is decisive — it stays AVOID even if other data is missing. A missing
 critical input can never silently become a PASS. A low-but-not-drainable
 score (≤ 40) is still AVOID, matching the reference example (38/100).
@@ -108,5 +108,6 @@ score (≤ 40) is still AVOID, matching the reference example (38/100).
 ## Property tests (Week 3 polish; core cases already in Week 1 tests)
 
 - Total ∈ [0, 100] for any input combination.
-- Drainable Escrow + Blocked Transfers ⇒ total ≤ 40 and verdict AVOID.
+- Drainable Escrow ⇒ total ≤ 40 and verdict AVOID (blocked transfers
+  not required; hardened 2026-11-14).
 - AVOID never becomes PASS when an input goes missing.

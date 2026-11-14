@@ -60,7 +60,7 @@ Week 2/3 items stay open and are listed here so nothing is lost.
 ## Week 3 — polish + submit (29 Nov–4 Dec, NOT in this build)
 
 - [ ] 22. Polish + property tests for the scorer (total never > 100;
-  Drainable Escrow + Blocked Transfers always ≤ 40; AVOID never becomes
+  Drainable Escrow always ≤ 40; AVOID never becomes
   PASS when an input goes missing).
 - [ ] 23. Record demo video < 3 min (shot list in `docs/DEMO.md`), upload
   to YouTube (public).

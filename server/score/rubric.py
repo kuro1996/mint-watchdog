@@ -6,8 +6,16 @@ Categories (max 100):
   Security 30 | Investor Protection 25 | Anti-Manipulation 20 |
   Transparency 15 | Market Viability 10.
 
-Hard Cap 40: Drainable Escrow AND Blocked Transfers → total capped at 40,
+Hard Cap 40: Drainable Escrow alone → total capped at 40,
 verdict AVOID. AVOID = JANGAN SETOR DANA — do not buy/mint, even free.
+
+Hardened 2026-11-14 by user decision ("Kerasin jadi AVOID kalau
+drainable"): drainable escrow alone is enough — the owner can drain
+deposited funds even when transfers are not locked. This is stricter
+than the standing rubric in ~/AGENTS.md, which fires the cap only on
+Drainable Escrow AND Blocked Transfers; that standing rule is unchanged
+for live mint decisions. This module is the hackathon dashboard's
+scorer, not the standing rule.
 
 NEVER GUESS: an input that is None ("could not be determined") earns 0
 points for its item, is listed in ``missing``, and — when it is a critical
@@ -188,15 +196,17 @@ def score_candidate(evidence):
     total = security + investor + anti + transparency + market
 
     # --- Verdict (order matters) ---
-    hard_cap_applied = bool(
-        ev.get("drainable_escrow") is True and ev.get("blocked_transfers") is True
-    )
+    # Hardened 2026-11-14: drainable escrow ALONE triggers the cap.
+    # Blocked transfers are no longer required. A drainable contract
+    # scores at most 40 and is AVOID even if everything else is perfect.
+    hard_cap_applied = bool(ev.get("drainable_escrow") is True)
     if hard_cap_applied:
         total = min(total, HARD_CAP)
         verdict = "AVOID"
         reasons.append(
-            "Hard Cap 40 applied: Drainable Escrow + Blocked Transfers — "
-            "total capped at 40, verdict AVOID (JANGAN SETOR DANA)"
+            "Hard Cap 40 applied: Drainable Escrow — owner can drain "
+            "deposited funds, total capped at 40, verdict AVOID "
+            "(JANGAN SETOR DANA)"
         )
     elif any(ev.get(field) is None for field in CRITICAL_FIELDS):
         verdict = "NEEDS_HUMAN"

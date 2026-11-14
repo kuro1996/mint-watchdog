@@ -63,6 +63,41 @@ class TestScorer(unittest.TestCase):
         self.assertEqual(result["total"], 40)
         self.assertEqual(result["verdict"], "AVOID")
 
+    def test_drainable_alone_capped_at_40_avoid(self):
+        # Hardened 2026-11-14 (user decision): drainable escrow alone
+        # triggers the cap — blocked transfers are no longer required.
+        # Old behaviour: total 90, PASS. New: total 40, AVOID.
+        ev = dict(CLEAN, drainable_escrow=True, blocked_transfers=False)
+        result = score_candidate(ev)
+        self.assertTrue(result["hard_cap_applied"])
+        self.assertEqual(result["total"], 40)
+        self.assertEqual(result["verdict"], "AVOID")
+        self.assertTrue(any("Hard Cap 40" in r for r in result["reasons"]))
+
+    def test_drainable_alone_even_with_everything_else_perfect(self):
+        # Raw score would be 90 (30+15+20+15+10); the cap must still apply.
+        ev = dict(CLEAN, drainable_escrow=True)
+        result = score_candidate(ev)
+        self.assertEqual(result["total"], 40)
+        self.assertEqual(result["verdict"], "AVOID")
+
+    def test_drainable_alone_beats_missing_data(self):
+        # Drainable positively confirmed -> AVOID even if other data
+        # (including blocked_transfers) is missing.
+        ev = {"drainable_escrow": True}
+        result = score_candidate(ev)
+        self.assertEqual(result["verdict"], "AVOID")
+        self.assertTrue(result["hard_cap_applied"])
+
+    def test_blocked_alone_does_not_trigger_hard_cap(self):
+        # Only drainable triggers the cap. Blocked transfers alone
+        # (transfers locked, exit locked) still score on the points.
+        ev = dict(CLEAN, blocked_transfers=True, locked_exit=True)
+        result = score_candidate(ev)
+        self.assertFalse(result["hard_cap_applied"])
+        self.assertEqual(result["total"], 88)
+        self.assertEqual(result["verdict"], "PASS")
+
     def test_missing_data_needs_human(self):
         result = score_candidate({})
         self.assertEqual(result["verdict"], "NEEDS_HUMAN")
