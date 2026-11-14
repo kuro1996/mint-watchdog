@@ -46,6 +46,13 @@ def make_handler(db_path):
             self.send_response(code)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
+            # The dashboard fetches this API from the browser (feed polls
+            # every 60s, holdings page on load). The API serves only public,
+            # read-only data — no auth, no wallet, no writes — so any origin
+            # may read it. Without this header the browser blocks those
+            # reads and the feed sticks on "Loading..." (found 2026-11-14
+            # while filming the demo video).
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             self.wfile.write(body)
 
