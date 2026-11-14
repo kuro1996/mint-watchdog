@@ -61,15 +61,31 @@ Vercel (preferred):
 npx vercel --prod
 ```
 
-This needs a Vercel login. An anonymous temporary deploy is possible
-without an account (`npx vercel deploy --prod --temporary --yes`) —
-it lives ~1 hour and the CLI prints a claim link; claim it from the
-user's Vercel account to keep it, then set `NEXT_PUBLIC_API_URL` in the
-Vercel project settings to the public URL of the read-only API (the
-stdlib `server/api.py` needs its own host; the dashboard alone serves
-the UI and the demo fixtures). If you have no public API host yet, the
+This needs a Vercel login — the user logs in with their own Vercel
+account (created 2026-11-14); the assistant never logs in as the user.
+
+**Expired claim — do not reuse:** the first anonymous temporary
+deploy (https://agile-willow-h0pqmdg.tmp.now, 2026-11-14 ~02:36 WIB)
+expired ~03:25 WIB and its claim link
+(`vercel.com/claim-deployment?code=074e280a-…`) is dead — it cannot
+be claimed anymore. Its token file (`app/.vercel/anonymous.json`)
+was deleted 2026-11-14 during the audit (Risk #1) and must never be
+committed, zipped, or uploaded. **Fresh deploy needed:** run
+`npx vercel --prod` from this folder while logged in to the user's
+own Vercel account; that creates a new project + stable URL.
+
+**API URL must be set BEFORE building:** `NEXT_PUBLIC_API_URL` is a
+build-time variable. Unset on Vercel it falls back to
+`http://localhost:8000`, unreachable from the deployed site, so the
+"live" feed shows only demo fixtures under a STALE banner — and
+setting the variable after `npm run build` does nothing. Set it in
+the Vercel project settings (Environment Variables) to the public
+URL of the read-only API, then redeploy. The stdlib `server/api.py`
+needs its own public host; the dashboard alone serves the UI and
+the demo fixtures. If you have no public API host yet, the
 dashboard still works — it shows STALE for live data and the demo
-examples.
+examples, and the feed banner never counts demo examples as open
+windows (their windows are closed; see `src/app/page.tsx`).
 
 Note: Vercel refuses to deploy vulnerable Next.js versions — keep
 `next` on a patched release (15.5.29 as of 2026-11-14; `npm install

@@ -17,3 +17,9 @@ server/store/*.db
 .DS_Store
 .vscode/
 .idea/
+
+# Vercel deploy metadata (belt-and-braces duplicate of app/.gitignore):
+# app/.vercel/anonymous.json holds a LIVE deployment token. It must
+# never be committed, zipped, or uploaded to GitHub. The anonymous
+# deploy from 2026-11-14 expired ~03:25 WIB; its token file was deleted.
+.vercel/

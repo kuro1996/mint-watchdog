@@ -47,6 +47,9 @@ export default function FeedPage() {
   }, [load]);
 
   const alerts = leads.filter(isAlertWorthy);
+  // Demo examples are NEVER counted as open windows: their windows
+  // closed on 2026-11-13/14 (Lumen Case 6 ended 01:00 WIB 2026-11-14).
+  // They are shown in a separate, clearly labelled box below.
   const demoAlerts = DEMO_CANDIDATES.filter(
     (c) => c.status === "VERIFIED_FREE" && c.score?.verdict === "PASS",
   );
@@ -77,14 +80,14 @@ export default function FeedPage() {
         </div>
       )}
 
-      {(alerts.length > 0 || demoAlerts.length > 0) && (
+      {alerts.length > 0 && (
         <div
           role="alert"
           className="rounded-xl border border-emerald-600 bg-emerald-950 px-4 py-3"
         >
           <p className="text-sm font-bold text-emerald-300">
-            Verified-free window open — {alerts.length + demoAlerts.length}{" "}
-            candidate{alerts.length + demoAlerts.length > 1 ? "s" : ""}:
+            Verified-free window open — {alerts.length} live candidate
+            {alerts.length > 1 ? "s" : ""}:
           </p>
           <ul className="mt-2 space-y-1 text-sm text-emerald-100">
             {alerts.map((lead) => (
@@ -99,21 +102,32 @@ export default function FeedPage() {
                 {lead.free_left ?? "?"}, quota left {lead.quota_left ?? "?"}
               </li>
             ))}
-            {demoAlerts.map((c) => (
-              <li key={c.contract}>
-                <Link href={`/candidate/${c.contract}`} className="underline">
-                  {c.name}
-                </Link>{" "}
-                — demo example, score {c.score?.note ? "≈" : ""}{c.score?.total}/100 (see candidate page
-                for the receipt lesson)
-              </li>
-            ))}
           </ul>
           <p className="mt-2 text-xs text-emerald-200/80">
             Report-only: this dashboard cannot mint for you. Copy the
             contract from the candidate page and mint from your own wallet
             after your own check.
           </p>
+        </div>
+      )}
+
+      {demoAlerts.length > 0 && (
+        <div className="rounded-xl border border-slate-600 bg-slate-900 px-4 py-3">
+          <p className="text-sm font-bold text-slate-200">
+            Demo examples — windows now closed (real past mints, not live
+            leads):
+          </p>
+          <ul className="mt-2 space-y-1 text-sm text-slate-300">
+            {demoAlerts.map((c) => (
+              <li key={c.contract}>
+                <Link href={`/candidate/${c.contract}`} className="underline">
+                  {c.name}
+                </Link>{" "}
+                — score {c.score?.total}/100 (see candidate page for the
+                receipt lesson)
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
@@ -184,7 +198,8 @@ export default function FeedPage() {
         </h2>
         <p className="mt-1 text-sm text-slate-400">
           These three really happened (receipt 0x1 + token in wallet,
-          2026-11-13/14). They are examples, not live leads.
+          2026-11-13/14). They are examples, not live leads — their
+          windows are now closed.
         </p>
         <ul className="mt-3 space-y-3">
           {DEMO_CANDIDATES.map((c) => (
@@ -204,7 +219,7 @@ export default function FeedPage() {
                   DEMO EXAMPLE
                 </span>
                 <span className="text-sm text-slate-300">
-                  Score {c.score?.note ? "≈" : ""}{c.score?.total}/100 · {c.score?.verdict}
+                  Score {c.score?.total}/100 · {c.score?.verdict}
                 </span>
               </div>
               <p className="mt-1 font-mono text-xs text-slate-400">

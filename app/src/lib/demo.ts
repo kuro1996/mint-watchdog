@@ -59,7 +59,7 @@ export const DEMO_CANDIDATES: DemoCandidate[] = [
       },
       verdict: "PASS",
       hard_cap_applied: false,
-      note: "Approximate total from the 2026-11-13 rubric check (≈71). Per-category figures are illustrative — the exact split was not recorded and was not re-derived from stored evidence.",
+      note: "Exact output of server/score/rubric.py for the evidence on file (see tests/test_api.py). Unknown fields earn 0 and are listed as missing — the manual check 2026-11-13 (≈68) gave partial credit for unknowns, which the code never does.",
       reasons: [
         "Security: identity-gated mint (-2)",
         "Anti-Manipulation: no liquidity pool formed (-5)",
@@ -112,24 +112,36 @@ export const DEMO_CANDIDATES: DemoCandidate[] = [
     },
     score: {
       scored_at: "2026-11-13T01:52:00+07:00",
-      total: 71,
+      // Regenerated 2026-11-14 with server/score/rubric.py from the
+      // evidence below (audit fix): the old 71 total and its reason
+      // strings were a manual estimate and did not match rubric.py.
+      // Unknown fields earn 0 and are listed as missing.
+      total: 51,
       categories: {
-        security: 26,
-        investor_protection: 21,
-        anti_manipulation: 14,
-        transparency: 6,
-        market_viability: 4,
+        security: 23,
+        investor_protection: 25,
+        anti_manipulation: 3,
+        transparency: 0,
+        market_viability: 0,
       },
       verdict: "PASS",
       hard_cap_applied: false,
+      note: "Exact rubric.py output; manual check 2026-11-13 was ≈71 (partial credit for unknowns).",
       reasons: [
+        "Security: live owner (-5)",
         "Security: identity-gated mint (-2)",
-        "Security: live owner (-2)",
-        "Transparency: team not public (-5)",
+        "Anti-Manipulation: no liquidity pool formed (-5)",
+        "Transparency: anonymous team (-5)",
         "Transparency: no independent audit (-4)",
-        "Market Viability: no verified liquidity yet (-6)",
+        "Market Viability: no WBNB liquidity (-4)",
+        "Market Viability: no paid shares sold (-3)",
+        "Market Viability: no existing market price (-3)",
       ],
-      missing: ["market_price"],
+      missing: [
+        "per_identity_limit",
+        "owner_discretionary_timing",
+        "open_code_documents_risks",
+      ],
     },
     preview: {
       clean: true,
@@ -166,26 +178,34 @@ export const DEMO_CANDIDATES: DemoCandidate[] = [
     },
     score: {
       scored_at: "2026-11-13T01:54:00+07:00",
-      total: 65,
+      // Regenerated 2026-11-14 with server/score/rubric.py from the
+      // evidence below (audit fix): the old 65 total and its reason
+      // strings were a manual estimate and did not match rubric.py.
+      // Tokens locked until 100% sellout = transfers locked + exit locked.
+      total: 46,
       categories: {
-        security: 24,
-        investor_protection: 19,
-        anti_manipulation: 13,
-        transparency: 5,
-        market_viability: 4,
+        security: 23,
+        investor_protection: 13,
+        anti_manipulation: 10,
+        transparency: 0,
+        market_viability: 0,
       },
       verdict: "PASS",
       hard_cap_applied: false,
-      note: "Approximate total from the 2026-11-13 rubric check (≈65). Per-category figures are illustrative — the exact split was not recorded and was not re-derived from stored evidence.",
+      note: "Exact rubric.py output; manual check 2026-11-13 was ≈65 (partial credit for unknowns).",
       reasons: [
+        "Security: live owner (-5)",
         "Security: identity-gated mint (-2)",
-        "Security: live owner (-4)",
-        "Investor Protection: transfers locked until sellout (-6)",
-        "Transparency: team not public (-5)",
-        "Transparency: no independent audit (-5)",
-        "Market Viability: 0 paid shares sold, no pool yet (-6)",
+        "Investor Protection: transfers are locked (-7)",
+        "Investor Protection: exit / sell is locked (-5)",
+        "Anti-Manipulation: no liquidity pool formed (-5)",
+        "Transparency: anonymous team (-5)",
+        "Transparency: no independent audit (-4)",
+        "Market Viability: no WBNB liquidity (-4)",
+        "Market Viability: no paid shares sold (-3)",
+        "Market Viability: no existing market price (-3)",
       ],
-      missing: ["market_price"],
+      missing: ["owner_discretionary_timing", "open_code_documents_risks"],
     },
     preview: {
       clean: true,
