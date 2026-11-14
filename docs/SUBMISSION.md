@@ -1,6 +1,8 @@
 # Devpost submission draft — Mint Watchdog (Kiroween 2026, Frankenstein)
 
-Status: DRAFT (Week 3). Video not yet recorded. Public GitHub repo not yet
+Status: DRAFT (Week 3). Demo video recorded 2026-11-14 (82s, 1920x1080,
+`demo-output/output.mp4`, script `docs/DEMO.md`); YouTube upload is a
+user-side step. Public GitHub repo not yet
 created — the repo is local-only; publishing it is a user-side step before
 submission (Devpost requires a public repo with an open-source license and
 `/.kiro` at root; both are ready in this repo: MIT LICENSE, `.kiro/` present).
@@ -125,7 +127,7 @@ requested via the Kiroween process; exact credit usage to be recorded in
 ## Submission checklist
 
 - [x] Working app URL (demo mode — see note above)
-- [ ] Demo video < 3 min, public on YouTube (script: `docs/DEMO.md`)
+- [ ] Demo video < 3 min, public on YouTube (script: `docs/DEMO.md`; recorded 2026-11-14, 82s, local file `demo-output/output.mp4` — upload is user-side)
 - [ ] Public GitHub repo, MIT license, `/.kiro` at root (repo ready, not
       yet published — user-side)
 - [ ] Text description (this draft)

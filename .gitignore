@@ -23,3 +23,10 @@ server/store/*.db
 # never be committed, zipped, or uploaded to GitHub. The anonymous
 # deploy from 2026-11-14 expired ~03:25 WIB; its token file was deleted.
 .vercel/
+
+# Demo video build outputs (large / regenerable — never committed).
+# Only the text artifacts in demo-output/ (scenes.json, build.sh,
+# narration/*.txt, scenes/*.html, *.py) are committed.
+demo-output/output.mp4
+demo-output/frames/
+demo-output/audio/
