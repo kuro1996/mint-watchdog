@@ -33,3 +33,24 @@ the actual credit usage once the dashboard is built.)
 - Free credits requested via the Kiroween process (request by
   2026-12-01 12:00 PT; redeem by 2026-12-04). Exact credit usage to be
   recorded here in Week 3 from the Kiro console.
+
+## Revamp (28 Nov 2026) — what Kiro-driven agents did
+
+- **Spec-driven redesign.** The revamp was specified first
+  (`.kiro/specs/mint-watchdog-revamp/`: requirements → design → tasks),
+  then implemented by two parallel agents (design + live-data pipeline)
+  under a coordinator, against that spec — the same spec-first pattern as
+  Week 1.
+- **Live data pipeline.** The agents added `server/export_snapshot.py`
+  (cumulative snapshot merge, atomic write), a GitHub Actions cron
+  (`.github/workflows/data-refresh.yml`, every 15 min), 23 new tests
+  (suite now 74/74 green), and fixed two real bugs the first live run
+  exposed (SQLite uint256 overflow → null; `upsert_lead` returning the
+  wrong id — fixed with `RETURNING id`).
+- **Design + honesty.** Light blue-white redesign (mobile-first, 0px
+  overflow at 390px, verified with screenshots), honest timestamp +
+  per-source status, methodology page, `llms.txt`, BscScan/Sourcify
+  verify-yourself links. No fixture is ever shown as live data.
+- **Steering held.** Every change kept the hard rules: report-only, no
+  mint/claim/sell/sign/wallet code, rubric + hard cap untouched, no
+  secrets, no paid service.

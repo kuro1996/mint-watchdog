@@ -36,6 +36,12 @@ export default function RootLayout({
               >
                 My holdings
               </Link>
+              <Link
+                href="/cara-kerja"
+                className="rounded-lg bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-500"
+              >
+                How it works
+              </Link>
             </nav>
           </div>
         </header>

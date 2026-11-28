@@ -1,0 +1,37 @@
+# Mint Watchdog
+
+> Report-only dashboard for free Binance Agent ID mints on BSC.
+> Every lead is verified on-chain and scored with a 100-point rubric before
+> anyone sees it. Nothing here can mint, claim, sell, sign, or connect a
+> wallet. A failed read is STALE, never proof that a mint is closed.
+
+## Machine-readable data (for agents)
+
+- Live snapshot (updated every 15 minutes by GitHub Actions when the
+  refresh workflow is installed; otherwise the last committed snapshot):
+  https://mint-watchdog.vercel.app/data/snapshot.json
+- Snapshot schema: generated_at (ISO UTC), generated_at_wib (ISO +07:00),
+  sources (per-source status ok/error + addresses found + error),
+  leads (id, contract, name, source, source_url, first_seen, status,
+  score_total, score_verdict, free_left, quota_left),
+  lead_details (verification + rubric score per contract),
+  holdings (contract, token_id, name, locked, floor_note).
+- Verdicts: PASS, AVOID, NEEDS HUMAN. A drainable escrow alone caps the
+  score at 40 and forces AVOID — do not mint or buy an AVOID, even if free.
+- A win counts only on receipt status 0x1 plus the token proven in the
+  wallet. Never trust a preview-predicted tokenId.
+
+## Pages
+
+- Lead feed: https://mint-watchdog.vercel.app/
+- How verification works: https://mint-watchdog.vercel.app/cara-kerja
+- Holdings: https://mint-watchdog.vercel.app/holdings
+- One candidate: https://mint-watchdog.vercel.app/candidate/<contract>
+
+## Source
+
+- Repo: https://github.com/kuro1996/mint-watchdog
+- Pipeline: server/main.py (ingest public X + Telegram pages, verify on BSC
+  via multi-endpoint RPC + Sourcify, score with the rubric, store SQLite,
+  export snapshot). Tests: python3 -m unittest discover.
+- Submission: Kiroween 2026, Frankenstein. Devpost project 1302245.

@@ -211,6 +211,25 @@ export default function CandidatePage({
               Last read: {ver.checked_at ?? "unknown"} · BSC chain 56 ·
               multi-endpoint RPC with fallback.
             </p>
+            <p className="mt-2 text-sm">
+              <a
+                href={`https://bscscan.com/address/${detail.contract}`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-blue-700 underline"
+              >
+                Check on BscScan
+              </a>
+              {" · "}
+              <a
+                href={`https://repo.sourcify.dev/contracts/full_match/56/${detail.contract}/`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-blue-700 underline"
+              >
+                Check on Sourcify
+              </a>
+            </p>
           </div>
         )}
       </Card>
