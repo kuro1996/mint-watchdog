@@ -1,5 +1,5 @@
 /** Read-only client for the live snapshot written by the GitHub Actions
- * pipeline (see .github/workflows/snapshot.yml): a static JSON file at
+ * pipeline (see .github/workflows/data-refresh.yml): a static JSON file at
  * /data/snapshot.json. No wallet, no signing, no transaction anywhere.
  *
  * Contract (kept in sync with the pipeline):
@@ -42,6 +42,30 @@ export interface SnapshotMeta {
 
 let snapshotPromise: Promise<Snapshot | null> | null = null;
 
+/** The server rubric returns "NEEDS_HUMAN" (underscore); the dashboard
+ * types and UI use "NEEDS HUMAN" (space). Normalize at this presentation
+ * boundary only — the rubric itself is never changed. */
+function normalizeVerdict(
+  v: string | null | undefined,
+): "PASS" | "AVOID" | "NEEDS HUMAN" | null {
+  if (v === "NEEDS_HUMAN" || v === "NEEDS HUMAN") return "NEEDS HUMAN";
+  if (v === "PASS" || v === "AVOID") return v;
+  return null;
+}
+
+function normalizeLead(lead: Lead): Lead {
+  return { ...lead, score_verdict: normalizeVerdict(lead.score_verdict) };
+}
+
+function normalizeDetail(detail: LeadDetail): LeadDetail {
+  if (!detail.score) return detail;
+  return {
+    ...detail,
+    // A missing/unknown verdict is unknown evidence → NEEDS HUMAN.
+    score: { ...detail.score, verdict: normalizeVerdict(detail.score.verdict) ?? "NEEDS HUMAN" },
+  };
+}
+
 export async function fetchSnapshot(): Promise<Snapshot | null> {
   if (!snapshotPromise) {
     snapshotPromise = (async () => {
@@ -57,10 +81,16 @@ export async function fetchSnapshot(): Promise<Snapshot | null> {
             data.sources && typeof data.sources === "object"
               ? data.sources
               : {},
-          leads: Array.isArray(data.leads) ? data.leads : [],
+          leads: Array.isArray(data.leads)
+            ? (data.leads as Lead[]).map(normalizeLead)
+            : [],
           lead_details:
             data.lead_details && typeof data.lead_details === "object"
-              ? data.lead_details
+              ? Object.fromEntries(
+                  Object.entries(data.lead_details as Record<string, LeadDetail>).map(
+                    ([k, v]) => [k, normalizeDetail(v)],
+                  ),
+                )
               : {},
           holdings: Array.isArray(data.holdings) ? data.holdings : [],
         };
