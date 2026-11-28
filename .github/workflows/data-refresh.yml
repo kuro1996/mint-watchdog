@@ -1,0 +1,54 @@
+# Live-data refresh: every 15 minutes the read-only pipeline runs on a
+# scratch DB, exports app/public/data/snapshot.json, and commits it —
+# but ONLY when the snapshot actually changed.
+#
+# Report-only by design: no deploy, no wallet, no signing, no secrets.
+# The .db file is scratch (in /tmp) and is never committed; leads stay
+# cumulative because export_snapshot.py merges with the snapshot already
+# in the repo. Runs on schedule + manual dispatch ONLY — never on push,
+# so a data commit can never trigger another run (no loop).
+name: data-refresh
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pipeline (scratch DB, read-only)
+        run: |
+          python3 -m pip install pycryptodome
+          # main.py prints only the run() summary JSON to stdout; a
+          # failed source is reported inside that JSON, not by exit code.
+          python3 server/main.py --db /tmp/mintwatch-refresh.db > /tmp/run-summary.json
+          cat /tmp/run-summary.json
+
+      - name: Export snapshot
+        run: |
+          python3 server/export_snapshot.py --db /tmp/mintwatch-refresh.db \
+            --summary /tmp/run-summary.json \
+            --snapshot app/public/data/snapshot.json
+
+      - name: Commit snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/public/data/snapshot.json
+          if git diff --cached --quiet; then
+            echo "snapshot unchanged — nothing to commit"
+            exit 0
+          fi
+          git commit -m "[data] refresh snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+          git push
