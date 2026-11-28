@@ -63,14 +63,35 @@ consumes exactly the read-only API above
   (public BSC RPC), last-mint gas estimate (195,342 gas, Lumen Case 6),
   low-balance warning. No transaction, no wallet connect, no signing.
 
+## Live data — the dashboard shows real pipeline output
+
+`app/public/data/snapshot.json` is the dashboard's live-data source on
+Vercel (no API server there, no `NEXT_PUBLIC_API_URL` needed). It is
+generated from the pipeline, never hand-written:
+
+- **Every 15 minutes**, GitHub Actions runs the pipeline on a scratch
+  DB and exports the snapshot (`.github/workflows/data-refresh.yml`),
+  committing only when it changed. No secrets, no wallet, no signing.
+- **Leads are cumulative** across runs; a lead whose re-verification
+  fails keeps its STALE status and old `last_checked_at` — never
+  deleted, never re-stamped as fresh.
+- **When every source fails**, the snapshot still ships with
+  `leads: []` and honest per-source errors — the dashboard shows that
+  state, never demo fixtures.
+
+Schema, failure table, and the first real snapshot (21 leads,
+2026-11-28): see `docs/LIVE-DATA.md`.
+
 ## Run locally (Week 1 + Week 2)
 
 ```bash
 # from the repo root
-python3 -m unittest discover -s tests -t .   # 47 tests, must all pass
+python3 -m unittest discover -s tests -t .   # 74 tests, must all pass
 
 python3 server/main.py --no-network   # report DB state only (no network)
 python3 server/main.py                # full pass: ingest -> verify -> score -> store
+python3 server/main.py > /tmp/run-summary.json   # keep the summary for export
+python3 server/export_snapshot.py --summary /tmp/run-summary.json  # writes app/public/data/snapshot.json
 python3 server/api.py --port 8000     # read-only API on http://127.0.0.1:8000
 
 # in a second terminal — the dashboard
@@ -79,8 +100,10 @@ cd app && npm install && npm run build && npm run start   # http://localhost:300
 ```
 
 Deploy: `npx vercel --prod` from `app/` (set `NEXT_PUBLIC_API_URL` in
-the Vercel project to the public URL of the read-only API; the dashboard
-alone serves the UI + demo fixtures). Any plain Node host that runs
+the Vercel project to the public URL of the read-only API if you want
+the live API; otherwise the dashboard reads the committed
+`app/public/data/snapshot.json`, refreshed every 15 minutes by GitHub
+Actions — see `docs/LIVE-DATA.md`). Any plain Node host that runs
 `npm run build && npm run start` works too. See `app/README.md`.
 
 Requirements: Python 3.12, `pycryptodome` (Keccak-256 only — stdlib
@@ -112,8 +135,10 @@ server/
   store/              SQLite (mintwatch.db, gitignored)
   main.py             ingest -> verify -> score -> store pipeline
   api.py              read-only HTTP API (stdlib http.server)
-tests/                47 unit tests (scorer, RPC fallback, preview, store, ingest, API)
-docs/                 DEMO.md (demo script), KIRO-USAGE.md
+  export_snapshot.py  DB + run summary -> app/public/data/snapshot.json
+tests/                74 unit tests (scorer, RPC fallback, preview, store, ingest, API, snapshot)
+docs/                 DEMO.md (demo script), KIRO-USAGE.md, LIVE-DATA.md (live-data pipeline + snapshot schema)
+.github/workflows/    ci.yml (tests + build + secret scan), data-refresh.yml (snapshot every 15 min)
 ```
 
 ## Status

@@ -35,7 +35,7 @@ def fetch_public_page(url, timeout=TIMEOUT):
 def scan_x_profile(fetcher=fetch_public_page):
     """Scan @nhutqui2309's public profile page for lead addresses."""
     html = fetcher(X_PROFILE_URL)
-    return {
+    report = {
         "source": "x",
         "handle": "@" + X_HANDLE,
         "source_url": X_PROFILE_URL,
@@ -50,3 +50,13 @@ def scan_x_profile(fetcher=fetch_public_page):
             else "Public-page read; no login used."
         ),
     }
+    if not html:
+        # fetch_public_page returns "" only when the request raised
+        # (403/blocked/unreachable) — an empty page is a failed read,
+        # not proof of "no leads". Callers surface this as an error
+        # instead of reporting a clean "0 addresses".
+        report["error"] = (
+            "public page fetch failed (empty response — X likely blocked "
+            "the request; no login used)"
+        )
+    return report

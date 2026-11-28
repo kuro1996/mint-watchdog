@@ -56,6 +56,16 @@ class TestTelegramWatch(unittest.TestCase):
         for report in reports:
             self.assertEqual(report["addresses"], [])
 
+    def test_empty_s_page_carries_fetch_error(self):
+        report = scan_channel("agentidcall", fetcher=lambda url: "")
+        self.assertEqual(report["addresses"], [])
+        self.assertIn("error", report)
+        self.assertIn("fetch failed", report["error"])
+
+    def test_loaded_s_page_carries_no_error(self):
+        report = scan_channel("agentidcall", fetcher=lambda url: "mint " + CONTRACT_A)
+        self.assertNotIn("error", report)
+
 
 class TestXWatch(unittest.TestCase):
     def test_scan_profile_extracts_addresses_and_status_links(self):
@@ -72,6 +82,18 @@ class TestXWatch(unittest.TestCase):
         report = scan_x_profile(fetcher=lambda url: "")
         self.assertEqual(report["addresses"], [])
         self.assertIn("nothing visible", report["note"])
+
+    def test_empty_page_carries_fetch_error(self):
+        # fetch_public_page returns "" only when the request raised
+        # (403/blocked); the report must say so instead of looking
+        # like a clean "0 addresses" read.
+        report = scan_x_profile(fetcher=lambda url: "")
+        self.assertIn("error", report)
+        self.assertIn("fetch failed", report["error"])
+
+    def test_loaded_page_carries_no_error(self):
+        report = scan_x_profile(fetcher=lambda url: "free mint " + CONTRACT_A)
+        self.assertNotIn("error", report)
 
 
 if __name__ == "__main__":

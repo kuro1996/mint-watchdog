@@ -28,7 +28,7 @@ def scan_channel(channel, fetcher=fetch_public_page):
         if pid not in seen:
             seen.add(pid)
             post_ids.append(pid)
-    return {
+    report = {
         "source": "telegram",
         "channel": channel,
         "source_url": url,
@@ -37,6 +37,14 @@ def scan_channel(channel, fetcher=fetch_public_page):
         "post_ids": post_ids,
         "note": "Public s-page read; no login, no join, no post.",
     }
+    if not html:
+        # fetch_public_page returns "" only when the request raised —
+        # an empty s-page is a failed read, not proof of "no leads".
+        report["error"] = (
+            "public s-page fetch failed (empty response — t.me unreachable "
+            "or blocked; no login used)"
+        )
+    return report
 
 
 def scan_all(fetcher=fetch_public_page):

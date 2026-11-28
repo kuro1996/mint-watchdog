@@ -94,19 +94,25 @@ def run(db_path, wallet=None, no_network=False):
     if not no_network:
         try:
             x = scan_x_profile()
-            summary["sources"]["x"] = {
-                "handle": x["handle"],
-                "addresses": len(x["addresses"]),
-            }
+            if x.get("error"):
+                # Fetch failed (e.g. X 403) — recorded honestly, not as
+                # a clean "0 addresses" run.
+                summary["sources"]["x"] = {"error": x["error"]}
+            else:
+                summary["sources"]["x"] = {
+                    "handle": x["handle"],
+                    "addresses": len(x["addresses"]),
+                }
             for addr in x["addresses"]:
                 addresses.setdefault(addr, ("x:@nhutqui2309", x["source_url"]))
         except Exception as exc:  # never let one source kill the run
             summary["sources"]["x"] = {"error": str(exc)}
         try:
             for report in scan_telegram():
-                summary["sources"]["telegram:" + report["channel"]] = {
-                    "addresses": len(report["addresses"]),
-                }
+                entry = {"addresses": len(report["addresses"])}
+                if report.get("error"):
+                    entry["error"] = report["error"]
+                summary["sources"]["telegram:" + report["channel"]] = entry
                 for addr in report["addresses"]:
                     addresses.setdefault(
                         addr, ("telegram:" + report["channel"], report["source_url"])

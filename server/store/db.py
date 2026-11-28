@@ -82,7 +82,14 @@ def init_db(path):
 
 def upsert_lead(conn, contract, name=None, source=None, source_url=None,
                 first_seen=None, status="NEW"):
-    """Insert a lead, or refresh its metadata if the contract is known."""
+    """Insert a lead, or refresh its metadata if the contract is known.
+
+    Returns the lead's id. Uses ``RETURNING id`` — ``cursor.lastrowid``
+    is WRONG after an ON CONFLICT DO UPDATE: it keeps the rowid of the
+    last real INSERT on the connection instead of the updated row
+    (found live 2026-11-28: a re-seen lead returned another lead's id
+    and the verification insert then died on a FOREIGN KEY failure).
+    """
     cur = conn.execute(
         "INSERT INTO leads (contract, name, source, source_url, first_seen, status)"
         " VALUES (?, ?, ?, ?, ?, ?)"
@@ -90,11 +97,13 @@ def upsert_lead(conn, contract, name=None, source=None, source_url=None,
         " name=COALESCE(excluded.name, leads.name),"
         " source=COALESCE(excluded.source, leads.source),"
         " source_url=COALESCE(excluded.source_url, leads.source_url),"
-        " status=excluded.status",
+        " status=excluded.status"
+        " RETURNING id",
         (contract.lower(), name, source, source_url, first_seen, status),
     )
+    row = cur.fetchone()
     conn.commit()
-    return cur.lastrowid
+    return row[0]
 
 
 def get_lead_id(conn, contract):
@@ -102,6 +111,24 @@ def get_lead_id(conn, contract):
         "SELECT id FROM leads WHERE contract = ?", (contract.lower(),)
     ).fetchone()
     return row[0] if row else None
+
+
+def _int64_or_none(value):
+    """Clamp a uint256 to SQLite's signed 64-bit INTEGER range.
+
+    Token supplies are uint256 and can exceed 2**63-1 (e.g. a
+    totalSupply of 6e27 seen live 2026-11-28); binding such a value
+    raises OverflowError and used to kill the whole pipeline run.
+    An out-of-range value is stored as None ("unknown") instead — a
+    huge supply is real, never a reason to lose every other lead in
+    the pass, and None is fail-closed downstream (no VERIFIED_FREE
+    alert without a known free_left).
+    """
+    if value is None:
+        return None
+    if -(2**63) <= value <= 2**63 - 1:
+        return value
+    return None
 
 
 def add_verification(conn, lead_id, verification):
@@ -113,9 +140,9 @@ def add_verification(conn, lead_id, verification):
             lead_id,
             verification.get("checked_at"),
             verification.get("sourcify"),
-            verification.get("total_supply"),
-            verification.get("free_left"),
-            verification.get("quota_left"),
+            _int64_or_none(verification.get("total_supply")),
+            _int64_or_none(verification.get("free_left")),
+            _int64_or_none(verification.get("quota_left")),
             None if verification.get("mint_price") is None
             else str(verification["mint_price"]),
             None if verification.get("paused") is None

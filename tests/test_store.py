@@ -91,6 +91,45 @@ class TestStore(unittest.TestCase):
         ).fetchall()
         self.assertEqual(rows[0][0], "no verified floor")
 
+    def test_upsert_returns_updated_rows_id_not_last_insert(self):
+        # Live 2026-11-28: re-upserting a known lead returned
+        # cursor.lastrowid (the last real INSERT's id), so the
+        # verification insert died on a FOREIGN KEY failure. The
+        # returned id must be the updated row's own id.
+        contract_b = "0xb436617b7b5542f9c091a932654e9aeefa4a182a"
+        first = upsert_lead(self.conn, CONTRACT, name="A", source="x",
+                            first_seen="2026-11-14T00:00:00+00:00")
+        upsert_lead(self.conn, contract_b, name="B", source="x",
+                    first_seen="2026-11-14T00:00:00+00:00")
+        again = upsert_lead(self.conn, CONTRACT, name="A", source="x",
+                            first_seen="2026-11-14T01:00:00+00:00",
+                            status="STALE")
+        self.assertEqual(again, first)
+        self.assertEqual(get_lead_id(self.conn, CONTRACT), first)
+
+    def test_huge_uint256_values_store_as_unknown_not_crash(self):
+        # Live 2026-11-28: totalSupply 6e27 from agentidcall overflowed
+        # SQLite INTEGER (max 2**63-1) and killed the whole pipeline
+        # run. Out-of-range values must become None ("unknown"), and
+        # in-range values must still round-trip exactly.
+        lead_id = upsert_lead(self.conn, CONTRACT, name="Huge", source="x",
+                              first_seen="2026-11-28T00:00:00+00:00")
+        add_verification(self.conn, lead_id, {
+            "checked_at": "2026-11-28T00:00:00+00:00", "sourcify": "none",
+            "total_supply": 6000000000000000000000000000,
+            "free_left": 2**63 - 1, "quota_left": 2,
+            "mint_price": 0, "paused": None, "owner": None, "status": "OK",
+        })
+        leads = list_leads(self.conn)
+        self.assertEqual(len(leads), 1)
+        self.assertEqual(leads[0]["free_left"], 2**63 - 1)
+        self.assertEqual(leads[0]["quota_left"], 2)
+        row = self.conn.execute(
+            "SELECT total_supply FROM verifications WHERE lead_id = ?",
+            (lead_id,),
+        ).fetchone()
+        self.assertIsNone(row[0])
+
 
 if __name__ == "__main__":
     unittest.main()
