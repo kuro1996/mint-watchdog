@@ -14,30 +14,43 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <header className="border-b border-slate-800 bg-slate-950">
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4">
+        <header className="border-b border-blue-200 bg-blue-700 text-white">
+          <div className="mx-auto max-w-2xl px-4 py-4">
             <Link href="/" className="text-xl font-bold tracking-tight">
               Mint Watchdog
             </Link>
-            <nav className="flex gap-5 text-sm font-medium">
-              <Link href="/" className="text-slate-300 hover:text-white">
+            <p className="mt-0.5 text-sm text-blue-100">
+              Free Agent ID mints on BSC — checked on-chain, scored, and
+              reported. Nothing here can mint.
+            </p>
+            <nav className="mt-3 flex gap-2 text-sm font-semibold">
+              <Link
+                href="/"
+                className="rounded-lg bg-white px-3 py-1.5 text-blue-700"
+              >
                 Lead feed
               </Link>
-              <Link href="/holdings" className="text-slate-300 hover:text-white">
-                Holdings
+              <Link
+                href="/holdings"
+                className="rounded-lg bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-500"
+              >
+                My holdings
               </Link>
             </nav>
-            <span className="ml-auto rounded-full border border-emerald-700 bg-emerald-950 px-3 py-1 text-xs font-semibold text-emerald-300">
-              REPORT-ONLY · no mint · no wallet · no signing
-            </span>
           </div>
         </header>
-        <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
-        <footer className="mx-auto max-w-5xl px-4 pb-8 text-xs text-slate-500">
-          Mint Watchdog · Kiroween 2026 (Frankenstein) · BSC chain 56 ·
-          Report-only: a PASS score is not a promise of profit, and &ldquo;no
-          verified floor&rdquo; means exactly that — no price is invented.
-          A win counts only on receipt 0x1 + token proven in the wallet.
+        <main className="mx-auto max-w-2xl px-4 py-6">{children}</main>
+        <footer className="mx-auto max-w-2xl px-4 pb-8 text-xs leading-relaxed text-slate-600">
+          <p className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 font-semibold text-blue-900">
+            REPORT-ONLY · no mint · no wallet · no signing
+          </p>
+          <p className="mt-3">
+            Mint Watchdog · Kiroween 2026 (Frankenstein) · BSC chain 56 ·
+            Report-only: a PASS score is not a promise of profit, and
+            &ldquo;no verified floor&rdquo; means exactly that — no price is
+            invented. A win counts only on receipt 0x1 + token proven in
+            the wallet.
+          </p>
         </footer>
       </body>
     </html>

@@ -1,14 +1,16 @@
 import type { LeadStatus } from "@/lib/api";
 
+/** Light-theme badges: pale background, dark text, coloured border —
+ *  readable on white at phone size. */
 const STYLES: Record<LeadStatus, string> = {
-  NEW: "bg-sky-900 text-sky-200 border-sky-700",
-  VERIFYING: "bg-amber-900 text-amber-200 border-amber-700",
-  VERIFIED_FREE: "bg-emerald-900 text-emerald-200 border-emerald-700",
-  PAID: "bg-slate-800 text-slate-300 border-slate-600",
-  EXHAUSTED: "bg-slate-800 text-slate-400 border-slate-700",
-  AVOID: "bg-red-900 text-red-200 border-red-700",
-  UNVERIFIED: "bg-orange-900 text-orange-200 border-orange-700",
-  STALE: "bg-zinc-800 text-zinc-300 border-zinc-600",
+  NEW: "bg-sky-100 text-sky-900 border-sky-300",
+  VERIFYING: "bg-amber-100 text-amber-900 border-amber-400",
+  VERIFIED_FREE: "bg-emerald-100 text-emerald-900 border-emerald-400",
+  PAID: "bg-slate-100 text-slate-800 border-slate-300",
+  EXHAUSTED: "bg-slate-100 text-slate-600 border-slate-300",
+  AVOID: "bg-red-100 text-red-900 border-red-400",
+  UNVERIFIED: "bg-orange-100 text-orange-900 border-orange-400",
+  STALE: "bg-zinc-100 text-zinc-800 border-zinc-400",
 };
 
 const LABELS: Record<LeadStatus, string> = {
@@ -25,7 +27,7 @@ const LABELS: Record<LeadStatus, string> = {
 export default function StatusBadge({ status }: { status: LeadStatus }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STYLES[status]}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${STYLES[status]}`}
     >
       {LABELS[status]}
     </span>

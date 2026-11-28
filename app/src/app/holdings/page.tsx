@@ -2,97 +2,127 @@
 
 import { useEffect, useState } from "react";
 import GasWidget from "@/components/GasWidget";
-import { fetchHoldings, type Holding } from "@/lib/api";
+import DataStamp from "@/components/DataStamp";
+import { DemoBadge } from "@/components/LeadCard";
+import { fetchSnapshot, type SnapshotMeta } from "@/lib/snapshot";
+import type { Holding } from "@/lib/api";
 import { DEMO_HOLDINGS } from "@/lib/demo";
+
+function HoldingCard({
+  holding,
+  lockNote,
+  demo = false,
+}: {
+  holding: Holding;
+  lockNote?: string;
+  demo?: boolean;
+}) {
+  const lockText =
+    lockNote ??
+    (holding.locked === null
+      ? "Lock status unknown"
+      : holding.locked
+        ? "Locked"
+        : "Transferable");
+  // The name often already contains the token id ("Lumen #1500") —
+  // do not print it twice.
+  const showTokenId =
+    holding.token_id && !(holding.name ?? "").includes(`#${holding.token_id}`);
+  return (
+    <li className="rounded-xl border border-slate-300 bg-white px-4 py-3 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="font-bold text-black">
+          {holding.name ?? holding.contract}
+          {showTokenId ? ` #${holding.token_id}` : ""}
+        </p>
+        {demo && <DemoBadge />}
+      </div>
+      <p className="mt-1 break-all font-mono text-xs text-slate-600">
+        {holding.contract}
+      </p>
+      <p className="mt-1 text-sm text-slate-700">
+        {lockText} · Floor: {holding.floor_note}
+      </p>
+    </li>
+  );
+}
 
 export default function HoldingsPage() {
   const [holdings, setHoldings] = useState<Holding[]>([]);
-  const [stale, setStale] = useState(false);
+  const [live, setLive] = useState(false);
+  const [meta, setMeta] = useState<SnapshotMeta | null>(null);
   const [lastChecked, setLastChecked] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchHoldings()
-      .then((data) => {
-        setHoldings(data);
-        setStale(false);
-      })
-      .catch(() => setStale(true))
-      .finally(() => setLastChecked(new Date().toLocaleTimeString()));
+    fetchSnapshot().then((snap) => {
+      if (snap) {
+        setHoldings(snap.holdings);
+        setLive(true);
+        setMeta({
+          generated_at: snap.generated_at,
+          generated_at_wib: snap.generated_at_wib,
+          sources: snap.sources,
+        });
+      }
+      setLastChecked(new Date().toLocaleTimeString());
+    });
   }, []);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold">Holdings</h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <h1 className="text-2xl font-bold text-black">My holdings</h1>
+        <p className="mt-1 text-sm leading-relaxed text-slate-700">
           NFTs and tokens already held from free mints, with lock status.
           Where no price is verified, this page says{" "}
           <strong>no verified floor</strong> — never an invented number.
         </p>
-        <p className="mt-1 text-xs text-slate-500">
-          Live holdings last checked: {lastChecked ?? "—"}
-          {stale &&
-            " · STALE — API unreachable, showing demo examples only."}
+        <div className="mt-3">
+          <DataStamp meta={meta} live={live} />
+        </div>
+        <p className="mt-2 text-xs text-slate-600">
+          Last checked: {lastChecked ?? "—"}
         </p>
       </div>
 
-      {holdings.length > 0 && (
+      {live && holdings.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold">Live holdings (from API)</h2>
+          <h2 className="text-lg font-bold text-black">Live holdings</h2>
           <ul className="mt-3 space-y-3">
             {holdings.map((h) => (
-              <li
+              <HoldingCard
                 key={`${h.contract}-${h.token_id ?? "token"}`}
-                className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3"
-              >
-                <p className="font-semibold">
-                  {h.name ?? h.contract}
-                  {h.token_id ? ` #${h.token_id}` : ""}
-                </p>
-                <p className="mt-1 font-mono text-xs text-slate-400">
-                  {h.contract}
-                </p>
-                <p className="mt-1 text-sm text-slate-400">
-                  {h.locked === null
-                    ? "Lock status unknown"
-                    : h.locked
-                      ? "Locked"
-                      : "Transferable"}{" "}
-                  · Floor: {h.floor_note}
-                </p>
-              </li>
+                holding={h}
+              />
             ))}
           </ul>
         </section>
       )}
 
+      {live && holdings.length === 0 && (
+        <p className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700">
+          No live holdings in the snapshot yet.
+        </p>
+      )}
+
       <section>
-        <h2 className="text-lg font-semibold">
-          Demo examples — verified wallet contents, 2026-11-13/14
+        <h2 className="text-lg font-bold text-black">
+          {live
+            ? "Demo examples — verified wallet contents, 2026-11-13/14"
+            : "Demo examples — real holdings, clearly labelled"}
         </h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm leading-relaxed text-slate-700">
           Real holdings of the example wallet (Agent ID kuro1999.ai).
-          Labelled as examples; not live API data.
+          Labelled as examples; not live data.
         </p>
         <ul className="mt-3 space-y-3">
           {DEMO_HOLDINGS.map((h) => (
-            <li
+            <HoldingCard
               key={`${h.contract}-${h.token_id ?? "token"}`}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3"
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <p className="font-semibold">{h.name}</p>
-                <span className="rounded-full border border-sky-700 bg-sky-950 px-2.5 py-0.5 text-xs font-semibold text-sky-200">
-                  DEMO EXAMPLE
-                </span>
-              </div>
-              <p className="mt-1 font-mono text-xs text-slate-400">
-                {h.contract}
-              </p>
-              <p className="mt-1 text-sm text-slate-400">
-                {h.lockNote} · Floor: {h.floor_note}
-              </p>
-            </li>
+              holding={h}
+              lockNote={h.lockNote}
+              demo
+            />
           ))}
         </ul>
       </section>

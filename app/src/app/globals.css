@@ -1,10 +1,31 @@
 @import "tailwindcss";
 
+/**
+ * Mint Watchdog — light blue-white theme.
+ * One font everywhere (system stack, no downloads), black text on white
+ * so it stays readable on a phone. Dark mode is intentionally off:
+ * the whole dashboard is light.
+ */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: #0b0f14;
-  color: #e6edf3;
+  background: #eef4fb;
+  color: #111111;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #111111;
 }

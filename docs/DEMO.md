@@ -1,5 +1,16 @@
 # Demo script — Mint Watchdog (target ≤ 2:30, hard cap 3:00)
 
+> Design note (28 Nov 2026 redesign): the dashboard is now light
+> blue-white, black text, one system font, single-column layout
+> (max 672px) — readable at 390px phone width with no horizontal
+> scroll. Live data comes from `app/public/data/snapshot.json`
+> (GitHub Actions pipeline, `app/src/lib/snapshot.ts`); when no
+> snapshot exists the pages fall back to the demo fixtures below,
+> labelled on screen "Contoh demo — bukan data live", never shown as
+> live leads. The WatchdogPass registry (Agent ID activation) is
+> parked on branch `wip/watchdogpass` — not in this UI, because the
+> contract is not deployed yet.
+
 The video shows the whole loop once, end to end, on real public data.
 No wallet is connected on camera. No transaction is signed.
 

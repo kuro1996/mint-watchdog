@@ -2,7 +2,8 @@
  * dashboard is demonstrable while the live lead feed is empty.
  * Every value below is a verified on-chain fact from 2026-11-13/14
  * (receipt 0x1 + token proven in the wallet). They are labelled
- * "Demo example" in the UI and kept separate from live API data.
+ * "Contoh demo — bukan data live" / "DEMO EXAMPLE" in the UI and kept
+ * separate from live snapshot data — never shown as live leads.
  * No price is invented: every fixture says "no verified floor". */
 
 import type { Holding, LeadDetail } from "./api";
