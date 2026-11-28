@@ -140,3 +140,23 @@ UNVERIFIED (rubric NEEDS HUMAN), 1 VERIFIED_FREE (Lumen #1500, from
 2026-11-13). Sources: X ok / 0 addresses (page loaded, no contracts
 visible), `agentidcall` ok / 20 addresses, the other three Telegram
 channels ok / 0. Holdings: Lumen #1500, "no verified floor".
+
+## Catatan: file workflow belum di remote (2026-11-28)
+
+`data-refresh.yml` sudah ditulis dan tervalidasi, TAPI belum bisa di-push
+lewat token git yang tersedia: GitHub menolak push file workflow dari
+OAuth App tanpa scope `workflow` ("refusing to allow an OAuth App to
+create or update workflow ... without `workflow` scope").
+
+Cara memasangnya (pilih satu):
+1. **GitHub web UI (paling cepat):** buka repo kuro1996/mint-watchdog →
+   `.github/workflows/` → Add file → Create new file → nama
+   `data-refresh.yml` → tempel isi file dari `~/workspace/kiroween/data-refresh.yml`
+   → Commit directly to main. Setelah itu cek tab Actions → jalankan manual
+   sekali via `workflow_dispatch` untuk membuktikan cron jalan.
+2. Atau refresh token `gh` dengan scope `workflow` (`gh auth refresh -s workflow`)
+   lalu push ulang file ini.
+
+Selama workflow belum terpasang, snapshot.json yang ter-commit di repo
+tetap tersaji sebagai data live (dengan stempel waktu jujur), tapi TIDAK
+akan ter-refresh otomatis tiap 15 menit.
