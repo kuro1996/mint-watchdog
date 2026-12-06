@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-05T23:25:51.788989+00:00",
-  "generated_at_wib": "2026-12-06T06:25:51.788989+07:00",
+  "generated_at": "2026-12-06T04:11:23.550082+00:00",
+  "generated_at_wib": "2026-12-06T11:11:23.550082+07:00",
   "sources": {
     "x": {
-      "status": "error",
+      "status": "ok",
       "addresses": 0,
-      "error": "public page fetch failed (empty response — X likely blocked the request; no login used)"
+      "error": null
     },
     "telegram:agentidcall": {
       "status": "ok",
@@ -19,7 +19,7 @@
     },
     "telegram:airdropfind": {
       "status": "ok",
-      "addresses": 1,
+      "addresses": 2,
       "error": null
     },
     "telegram:AIRDROPSATSETT": {
@@ -30,18 +30,32 @@
   },
   "leads": [
     {
-      "id": 19,
-      "contract": "0x65c5ffae72a65e64fd38ac15309e249c5bf0caea",
+      "id": 20,
+      "contract": "0xfecbdbca278a8e66ea60a9f46a1417a94fa83745",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-05T23:25:43.303472+00:00",
+      "first_seen": "2026-12-06T04:11:14.822885+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:43.304164+00:00"
+      "last_checked_at": "2026-12-06T04:11:14.823212+00:00"
+    },
+    {
+      "id": 19,
+      "contract": "0x65c5ffae72a65e64fd38ac15309e249c5bf0caea",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-06T04:11:04.845113+00:00",
+      "status": "UNVERIFIED",
+      "score_total": 0,
+      "score_verdict": "NEEDS_HUMAN",
+      "free_left": null,
+      "quota_left": null,
+      "last_checked_at": "2026-12-06T04:11:04.845463+00:00"
     },
     {
       "id": 18,
@@ -49,13 +63,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:34.918044+00:00",
+      "first_seen": "2026-12-06T04:10:56.984451+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:34.918868+00:00"
+      "last_checked_at": "2026-12-06T04:10:56.984806+00:00"
     },
     {
       "id": 17,
@@ -63,13 +77,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:26.227031+00:00",
+      "first_seen": "2026-12-06T04:10:49.247789+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:26.229684+00:00"
+      "last_checked_at": "2026-12-06T04:10:49.248171+00:00"
     },
     {
       "id": 16,
@@ -77,13 +91,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:16.879221+00:00",
+      "first_seen": "2026-12-06T04:10:40.219070+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:16.879962+00:00"
+      "last_checked_at": "2026-12-06T04:10:40.219432+00:00"
     },
     {
       "id": 15,
@@ -91,13 +105,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:15.662312+00:00",
+      "first_seen": "2026-12-06T04:10:39.479223+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:15.663196+00:00"
+      "last_checked_at": "2026-12-06T04:10:39.479582+00:00"
     },
     {
       "id": 14,
@@ -105,13 +119,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:14.793460+00:00",
+      "first_seen": "2026-12-06T04:10:38.714214+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:14.794185+00:00"
+      "last_checked_at": "2026-12-06T04:10:38.714557+00:00"
     },
     {
       "id": 13,
@@ -119,13 +133,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:06.136688+00:00",
+      "first_seen": "2026-12-06T04:10:31.074559+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:06.137403+00:00"
+      "last_checked_at": "2026-12-06T04:10:31.074934+00:00"
     },
     {
       "id": 12,
@@ -133,13 +147,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:04.648014+00:00",
+      "first_seen": "2026-12-06T04:10:29.502324+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:04.648802+00:00"
+      "last_checked_at": "2026-12-06T04:10:29.502680+00:00"
     },
     {
       "id": 11,
@@ -147,13 +161,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:03.411617+00:00",
+      "first_seen": "2026-12-06T04:10:28.732399+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:25:03.412401+00:00"
+      "last_checked_at": "2026-12-06T04:10:28.732751+00:00"
     },
     {
       "id": 10,
@@ -161,13 +175,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:55.003927+00:00",
+      "first_seen": "2026-12-06T04:10:19.813760+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:55.004630+00:00"
+      "last_checked_at": "2026-12-06T04:10:19.814103+00:00"
     },
     {
       "id": 9,
@@ -175,13 +189,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:46.497867+00:00",
+      "first_seen": "2026-12-06T04:10:11.861897+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:46.498585+00:00"
+      "last_checked_at": "2026-12-06T04:10:11.862289+00:00"
     },
     {
       "id": 8,
@@ -189,13 +203,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:44.843956+00:00",
+      "first_seen": "2026-12-06T04:10:10.518401+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:44.844931+00:00"
+      "last_checked_at": "2026-12-06T04:10:10.518764+00:00"
     },
     {
       "id": 7,
@@ -203,13 +217,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:43.264503+00:00",
+      "first_seen": "2026-12-06T04:10:09.176804+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:43.265255+00:00"
+      "last_checked_at": "2026-12-06T04:10:09.177213+00:00"
     },
     {
       "id": 6,
@@ -217,13 +231,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:42.161397+00:00",
+      "first_seen": "2026-12-06T04:10:08.425981+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:42.162250+00:00"
+      "last_checked_at": "2026-12-06T04:10:08.426478+00:00"
     },
     {
       "id": 5,
@@ -231,13 +245,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:40.551131+00:00",
+      "first_seen": "2026-12-06T04:10:07.145506+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:40.551894+00:00"
+      "last_checked_at": "2026-12-06T04:10:07.145844+00:00"
     },
     {
       "id": 4,
@@ -245,13 +259,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:31.217952+00:00",
+      "first_seen": "2026-12-06T04:09:59.173537+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:31.218650+00:00"
+      "last_checked_at": "2026-12-06T04:09:59.173895+00:00"
     },
     {
       "id": 3,
@@ -259,13 +273,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:19.810193+00:00",
+      "first_seen": "2026-12-06T04:09:51.105915+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:19.810932+00:00"
+      "last_checked_at": "2026-12-06T04:09:51.106294+00:00"
     },
     {
       "id": 2,
@@ -273,13 +287,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:17.252024+00:00",
+      "first_seen": "2026-12-06T04:09:49.022933+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:17.252903+00:00"
+      "last_checked_at": "2026-12-06T04:09:49.023595+00:00"
     },
     {
       "id": 1,
@@ -287,27 +301,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:14.786489+00:00",
+      "first_seen": "2026-12-06T04:09:47.670689+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-05T23:24:14.787842+00:00"
-    },
-    {
-      "id": 20,
-      "contract": "0xfecbdbca278a8e66ea60a9f46a1417a94fa83745",
-      "name": null,
-      "source": "telegram:airdropfind",
-      "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-04T17:53:05.618062+00:00",
-      "status": "UNVERIFIED",
-      "score_total": 0,
-      "score_verdict": "NEEDS_HUMAN",
-      "free_left": null,
-      "quota_left": null,
-      "last_checked_at": "2026-12-04T17:53:05.618727+00:00"
+      "last_checked_at": "2026-12-06T04:09:47.671593+00:00"
     },
     {
       "id": 19,
@@ -415,10 +415,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:16.879221+00:00",
+      "first_seen": "2026-12-06T04:10:40.219070+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:25:16.879962+00:00",
+        "checked_at": "2026-12-06T04:10:40.219432+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -429,7 +429,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:25:26.212888+00:00",
+        "scored_at": "2026-12-06T04:10:49.246858+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -470,10 +470,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:15.662312+00:00",
+      "first_seen": "2026-12-06T04:10:39.479223+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:25:15.663196+00:00",
+        "checked_at": "2026-12-06T04:10:39.479582+00:00",
         "sourcify": "match",
         "total_supply": null,
         "free_left": null,
@@ -491,10 +491,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:14.793460+00:00",
+      "first_seen": "2026-12-06T04:10:38.714214+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:25:14.794185+00:00",
+        "checked_at": "2026-12-06T04:10:38.714557+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -512,10 +512,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:06.136688+00:00",
+      "first_seen": "2026-12-06T04:10:31.074559+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:25:06.137403+00:00",
+        "checked_at": "2026-12-06T04:10:31.074934+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -526,7 +526,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:25:14.792034+00:00",
+        "scored_at": "2026-12-06T04:10:38.713444+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -567,10 +567,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:04.648014+00:00",
+      "first_seen": "2026-12-06T04:10:29.502324+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:25:04.648802+00:00",
+        "checked_at": "2026-12-06T04:10:29.502680+00:00",
         "sourcify": "match",
         "total_supply": null,
         "free_left": null,
@@ -588,10 +588,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:03.411617+00:00",
+      "first_seen": "2026-12-06T04:10:28.732399+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:25:03.412401+00:00",
+        "checked_at": "2026-12-06T04:10:28.732751+00:00",
         "sourcify": "match",
         "total_supply": null,
         "free_left": null,
@@ -609,10 +609,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:55.003927+00:00",
+      "first_seen": "2026-12-06T04:10:19.813760+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:24:55.004630+00:00",
+        "checked_at": "2026-12-06T04:10:19.814103+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -623,7 +623,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:25:03.409995+00:00",
+        "scored_at": "2026-12-06T04:10:28.731592+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -664,10 +664,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:46.497867+00:00",
+      "first_seen": "2026-12-06T04:10:11.861897+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:24:46.498585+00:00",
+        "checked_at": "2026-12-06T04:10:11.862289+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -678,7 +678,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:24:55.002431+00:00",
+        "scored_at": "2026-12-06T04:10:19.813000+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -719,10 +719,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:44.843956+00:00",
+      "first_seen": "2026-12-06T04:10:10.518401+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:24:44.844931+00:00",
+        "checked_at": "2026-12-06T04:10:10.518764+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -740,10 +740,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:43.264503+00:00",
+      "first_seen": "2026-12-06T04:10:09.176804+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:24:43.265255+00:00",
+        "checked_at": "2026-12-06T04:10:09.177213+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -761,10 +761,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:42.161397+00:00",
+      "first_seen": "2026-12-06T04:10:08.425981+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:24:42.162250+00:00",
+        "checked_at": "2026-12-06T04:10:08.426478+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -782,10 +782,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:40.551131+00:00",
+      "first_seen": "2026-12-06T04:10:07.145506+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:24:40.551894+00:00",
+        "checked_at": "2026-12-06T04:10:07.145844+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -803,10 +803,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:31.217952+00:00",
+      "first_seen": "2026-12-06T04:09:59.173537+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:24:31.218650+00:00",
+        "checked_at": "2026-12-06T04:09:59.173895+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -817,7 +817,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:24:40.549384+00:00",
+        "scored_at": "2026-12-06T04:10:07.144592+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -858,10 +858,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:19.810193+00:00",
+      "first_seen": "2026-12-06T04:09:51.105915+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:24:19.810932+00:00",
+        "checked_at": "2026-12-06T04:09:51.106294+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -872,7 +872,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:24:31.216204+00:00",
+        "scored_at": "2026-12-06T04:09:59.172591+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -913,10 +913,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:17.252024+00:00",
+      "first_seen": "2026-12-06T04:09:49.022933+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:24:17.252903+00:00",
+        "checked_at": "2026-12-06T04:09:49.023595+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -934,10 +934,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:24:14.786489+00:00",
+      "first_seen": "2026-12-06T04:09:47.670689+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-05T23:24:14.787842+00:00",
+        "checked_at": "2026-12-06T04:09:47.671593+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -1143,10 +1143,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:34.918044+00:00",
+      "first_seen": "2026-12-06T04:10:56.984451+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:25:34.918868+00:00",
+        "checked_at": "2026-12-06T04:10:56.984806+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -1157,7 +1157,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:25:43.300702+00:00",
+        "scored_at": "2026-12-06T04:11:04.844243+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -1198,10 +1198,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-05T23:25:26.227031+00:00",
+      "first_seen": "2026-12-06T04:10:49.247789+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:25:26.229684+00:00",
+        "checked_at": "2026-12-06T04:10:49.248171+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -1212,7 +1212,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:25:34.916453+00:00",
+        "scored_at": "2026-12-06T04:10:56.983702+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -1253,10 +1253,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-05T23:25:43.303472+00:00",
+      "first_seen": "2026-12-06T04:11:04.845113+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-05T23:25:43.304164+00:00",
+        "checked_at": "2026-12-06T04:11:04.845463+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -1267,7 +1267,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-05T23:25:51.708056+00:00",
+        "scored_at": "2026-12-06T04:11:14.822021+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -1308,10 +1308,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-04T17:53:05.618062+00:00",
+      "first_seen": "2026-12-06T04:11:14.822885+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-04T17:53:05.618727+00:00",
+        "checked_at": "2026-12-06T04:11:14.823212+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -1322,7 +1322,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-04T17:53:18.888757+00:00",
+        "scored_at": "2026-12-06T04:11:23.475364+00:00",
         "total": 0,
         "categories": {
           "security": 0,
