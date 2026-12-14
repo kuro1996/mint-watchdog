@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T22:18:29.547351+00:00",
-  "generated_at_wib": "2026-12-14T05:18:29.547351+07:00",
+  "generated_at": "2026-12-14T10:06:50.144238+00:00",
+  "generated_at_wib": "2026-12-14T17:06:50.144238+07:00",
   "sources": {
     "x": {
       "status": "error",
@@ -35,13 +35,13 @@
       "name": null,
       "source": "telegram:AIRDROPSATSETT",
       "source_url": "https://t.me/s/AIRDROPSATSETT",
-      "first_seen": "2026-12-13T22:18:26.418452+00:00",
+      "first_seen": "2026-12-14T10:06:48.199858+00:00",
       "status": "STALE",
       "score_total": null,
       "score_verdict": null,
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-13T22:18:26.419882+00:00"
+      "last_checked_at": "2026-12-14T10:06:48.200686+00:00"
     },
     {
       "id": 1,
@@ -49,13 +49,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-13T22:18:10.835923+00:00",
+      "first_seen": "2026-12-14T10:06:35.639566+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-13T22:18:10.838848+00:00"
+      "last_checked_at": "2026-12-14T10:06:35.640932+00:00"
     },
     {
       "id": 3,
@@ -1241,10 +1241,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-13T22:18:10.835923+00:00",
+      "first_seen": "2026-12-14T10:06:35.639566+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-13T22:18:10.838848+00:00",
+        "checked_at": "2026-12-14T10:06:35.640932+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -1255,7 +1255,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-13T22:18:26.415309+00:00",
+        "scored_at": "2026-12-14T10:06:48.197987+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -1702,10 +1702,10 @@
       "name": null,
       "source": "telegram:AIRDROPSATSETT",
       "source_url": "https://t.me/s/AIRDROPSATSETT",
-      "first_seen": "2026-12-13T22:18:26.418452+00:00",
+      "first_seen": "2026-12-14T10:06:48.199858+00:00",
       "status": "STALE",
       "verification": {
-        "checked_at": "2026-12-13T22:18:26.419882+00:00",
+        "checked_at": "2026-12-14T10:06:48.200686+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
