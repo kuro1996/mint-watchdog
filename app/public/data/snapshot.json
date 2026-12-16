@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T14:29:03.369245+00:00",
-  "generated_at_wib": "2026-12-16T21:29:03.369245+07:00",
+  "generated_at": "2026-12-16T22:17:29.873725+00:00",
+  "generated_at_wib": "2026-12-17T05:17:29.873725+07:00",
   "sources": {
     "x": {
       "status": "error",
@@ -19,7 +19,7 @@
     },
     "telegram:airdropfind": {
       "status": "ok",
-      "addresses": 1,
+      "addresses": 0,
       "error": null
     },
     "telegram:AIRDROPSATSETT": {
