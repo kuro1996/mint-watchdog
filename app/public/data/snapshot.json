@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-17T15:37:18.100619+00:00",
-  "generated_at_wib": "2026-12-17T22:37:18.100619+07:00",
+  "generated_at": "2026-12-17T19:59:32.159061+00:00",
+  "generated_at_wib": "2026-12-18T02:59:32.159061+07:00",
   "sources": {
     "x": {
-      "status": "error",
+      "status": "ok",
       "addresses": 0,
-      "error": "public page fetch failed (empty response — X likely blocked the request; no login used)"
+      "error": null
     },
     "telegram:agentidcall": {
       "status": "ok",
@@ -31,17 +31,31 @@
   "leads": [
     {
       "id": 2,
-      "contract": "0xf0c8c8ecda6632896f7b250f85518cb32401e429",
+      "contract": "0x9cf129fa3c9f8bc704ba37bcf6c5385e997700fa",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-17T15:36:59.991073+00:00",
+      "first_seen": "2026-12-17T19:59:17.750242+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-17T15:36:59.991931+00:00"
+      "last_checked_at": "2026-12-17T19:59:17.750595+00:00"
+    },
+    {
+      "id": 1,
+      "contract": "0xf0c8c8ecda6632896f7b250f85518cb32401e429",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-17T19:59:00.685968+00:00",
+      "status": "UNVERIFIED",
+      "score_total": 0,
+      "score_verdict": "NEEDS_HUMAN",
+      "free_left": null,
+      "quota_left": null,
+      "last_checked_at": "2026-12-17T19:59:00.686786+00:00"
     },
     {
       "id": 1,
@@ -2049,15 +2063,15 @@
       }
     },
     "0xf0c8c8ecda6632896f7b250f85518cb32401e429": {
-      "id": 2,
+      "id": 1,
       "contract": "0xf0c8c8ecda6632896f7b250f85518cb32401e429",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-17T15:36:59.991073+00:00",
+      "first_seen": "2026-12-17T19:59:00.685968+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-17T15:36:59.991931+00:00",
+        "checked_at": "2026-12-17T19:59:00.686786+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -2068,7 +2082,62 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-17T15:37:18.011489+00:00",
+        "scored_at": "2026-12-17T19:59:17.749041+00:00",
+        "total": 0,
+        "categories": {
+          "security": 0,
+          "investor_protection": 0,
+          "anti_manipulation": 0,
+          "transparency": 0,
+          "market_viability": 0
+        },
+        "verdict": "NEEDS_HUMAN",
+        "hard_cap_applied": false,
+        "reasons": [],
+        "missing": [
+          "sourcify_exact_match",
+          "upgradeable",
+          "owner_live",
+          "has_pause",
+          "identity_gated",
+          "drainable_escrow",
+          "blocked_transfers",
+          "locked_exit",
+          "refund_at_risk",
+          "per_identity_limit",
+          "owner_discretionary_timing",
+          "lp_formed",
+          "wash_trading",
+          "open_code_documents_risks",
+          "team_non_anonymous",
+          "independent_audit",
+          "liquidity_wbnb",
+          "paid_shares_sold",
+          "has_market_price"
+        ]
+      }
+    },
+    "0x9cf129fa3c9f8bc704ba37bcf6c5385e997700fa": {
+      "id": 2,
+      "contract": "0x9cf129fa3c9f8bc704ba37bcf6c5385e997700fa",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-17T19:59:17.750242+00:00",
+      "status": "UNVERIFIED",
+      "verification": {
+        "checked_at": "2026-12-17T19:59:17.750595+00:00",
+        "sourcify": null,
+        "total_supply": null,
+        "free_left": null,
+        "quota_left": null,
+        "mint_price": null,
+        "paused": null,
+        "owner": null,
+        "status": "OK"
+      },
+      "score": {
+        "scored_at": "2026-12-17T19:59:32.092535+00:00",
         "total": 0,
         "categories": {
           "security": 0,
