@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T02:39:33.258914+00:00",
-  "generated_at_wib": "2026-12-18T09:39:33.258914+07:00",
+  "generated_at": "2026-12-18T08:49:50.114054+00:00",
+  "generated_at_wib": "2026-12-18T15:49:50.114054+07:00",
   "sources": {
     "x": {
-      "status": "ok",
+      "status": "error",
       "addresses": 0,
-      "error": null
+      "error": "public page fetch failed (empty response — X likely blocked the request; no login used)"
     },
     "telegram:agentidcall": {
       "status": "ok",
@@ -19,7 +19,7 @@
     },
     "telegram:airdropfind": {
       "status": "ok",
-      "addresses": 3,
+      "addresses": 4,
       "error": null
     },
     "telegram:AIRDROPSATSETT": {
@@ -30,32 +30,60 @@
   },
   "leads": [
     {
+      "id": 4,
+      "contract": "0x2708aebca02c3b13188543ed669fdd4b3d075f70",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-18T08:49:48.035612+00:00",
+      "status": "STALE",
+      "score_total": null,
+      "score_verdict": null,
+      "free_left": null,
+      "quota_left": null,
+      "last_checked_at": "2026-12-18T08:49:48.036443+00:00"
+    },
+    {
       "id": 3,
+      "contract": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-18T08:49:33.827182+00:00",
+      "status": "UNVERIFIED",
+      "score_total": 0,
+      "score_verdict": "NEEDS_HUMAN",
+      "free_left": null,
+      "quota_left": null,
+      "last_checked_at": "2026-12-18T08:49:33.828066+00:00"
+    },
+    {
+      "id": 2,
       "contract": "0x6b7705ec61673c2d30e5ff465a47bb6d0c0bbd13",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-18T02:39:18.626639+00:00",
+      "first_seen": "2026-12-18T08:49:19.495463+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-18T02:39:18.627009+00:00"
+      "last_checked_at": "2026-12-18T08:49:19.496153+00:00"
     },
     {
-      "id": 2,
+      "id": 1,
       "contract": "0x723beb4382bcb412b03c44da9a5b82c06021d8f0",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-18T02:39:03.997258+00:00",
+      "first_seen": "2026-12-18T08:49:02.604606+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-18T02:39:03.997600+00:00"
+      "last_checked_at": "2026-12-18T08:49:02.607396+00:00"
     },
     {
       "id": 1,
@@ -2201,15 +2229,15 @@
       }
     },
     "0x723beb4382bcb412b03c44da9a5b82c06021d8f0": {
-      "id": 2,
+      "id": 1,
       "contract": "0x723beb4382bcb412b03c44da9a5b82c06021d8f0",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-18T02:39:03.997258+00:00",
+      "first_seen": "2026-12-18T08:49:02.604606+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-18T02:39:03.997600+00:00",
+        "checked_at": "2026-12-18T08:49:02.607396+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -2220,7 +2248,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-18T02:39:18.625820+00:00",
+        "scored_at": "2026-12-18T08:49:19.493897+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -2256,15 +2284,15 @@
       }
     },
     "0x6b7705ec61673c2d30e5ff465a47bb6d0c0bbd13": {
-      "id": 3,
+      "id": 2,
       "contract": "0x6b7705ec61673c2d30e5ff465a47bb6d0c0bbd13",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-18T02:39:18.626639+00:00",
+      "first_seen": "2026-12-18T08:49:19.495463+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-18T02:39:18.627009+00:00",
+        "checked_at": "2026-12-18T08:49:19.496153+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -2275,7 +2303,83 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-18T02:39:33.190048+00:00",
+        "scored_at": "2026-12-18T08:49:33.825041+00:00",
+        "total": 0,
+        "categories": {
+          "security": 0,
+          "investor_protection": 0,
+          "anti_manipulation": 0,
+          "transparency": 0,
+          "market_viability": 0
+        },
+        "verdict": "NEEDS_HUMAN",
+        "hard_cap_applied": false,
+        "reasons": [],
+        "missing": [
+          "sourcify_exact_match",
+          "upgradeable",
+          "owner_live",
+          "has_pause",
+          "identity_gated",
+          "drainable_escrow",
+          "blocked_transfers",
+          "locked_exit",
+          "refund_at_risk",
+          "per_identity_limit",
+          "owner_discretionary_timing",
+          "lp_formed",
+          "wash_trading",
+          "open_code_documents_risks",
+          "team_non_anonymous",
+          "independent_audit",
+          "liquidity_wbnb",
+          "paid_shares_sold",
+          "has_market_price"
+        ]
+      }
+    },
+    "0x2708aebca02c3b13188543ed669fdd4b3d075f70": {
+      "id": 4,
+      "contract": "0x2708aebca02c3b13188543ed669fdd4b3d075f70",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-18T08:49:48.035612+00:00",
+      "status": "STALE",
+      "verification": {
+        "checked_at": "2026-12-18T08:49:48.036443+00:00",
+        "sourcify": null,
+        "total_supply": null,
+        "free_left": null,
+        "quota_left": null,
+        "mint_price": null,
+        "paused": null,
+        "owner": null,
+        "status": "STALE"
+      },
+      "score": null
+    },
+    "0x5fc5360d0400a0fd4f2af552add042d716f1d168": {
+      "id": 3,
+      "contract": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-18T08:49:33.827182+00:00",
+      "status": "UNVERIFIED",
+      "verification": {
+        "checked_at": "2026-12-18T08:49:33.828066+00:00",
+        "sourcify": null,
+        "total_supply": null,
+        "free_left": null,
+        "quota_left": null,
+        "mint_price": null,
+        "paused": null,
+        "owner": null,
+        "status": "OK"
+      },
+      "score": {
+        "scored_at": "2026-12-18T08:49:48.032102+00:00",
         "total": 0,
         "categories": {
           "security": 0,
