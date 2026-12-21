@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T02:41:04.260200+00:00",
-  "generated_at_wib": "2026-12-21T09:41:04.260200+07:00",
+  "generated_at": "2026-12-21T09:42:31.270156+00:00",
+  "generated_at_wib": "2026-12-21T16:42:31.270156+07:00",
   "sources": {
     "x": {
       "status": "error",
@@ -19,7 +19,7 @@
     },
     "telegram:airdropfind": {
       "status": "ok",
-      "addresses": 0,
+      "addresses": 1,
       "error": null
     },
     "telegram:AIRDROPSATSETT": {
@@ -29,6 +29,20 @@
     }
   },
   "leads": [
+    {
+      "id": 1,
+      "contract": "0x8966f4867ce1244b3eea88338f7055d17edfe576",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-21T09:42:15.413848+00:00",
+      "status": "UNVERIFIED",
+      "score_total": 0,
+      "score_verdict": "NEEDS_HUMAN",
+      "free_left": null,
+      "quota_left": null,
+      "last_checked_at": "2026-12-21T09:42:15.423165+00:00"
+    },
     {
       "id": 2,
       "contract": "0x66c21da2b522b7de13341274408704c29d2665cc",
@@ -2587,6 +2601,61 @@
       },
       "score": {
         "scored_at": "2026-12-19T14:41:01.630570+00:00",
+        "total": 0,
+        "categories": {
+          "security": 0,
+          "investor_protection": 0,
+          "anti_manipulation": 0,
+          "transparency": 0,
+          "market_viability": 0
+        },
+        "verdict": "NEEDS_HUMAN",
+        "hard_cap_applied": false,
+        "reasons": [],
+        "missing": [
+          "sourcify_exact_match",
+          "upgradeable",
+          "owner_live",
+          "has_pause",
+          "identity_gated",
+          "drainable_escrow",
+          "blocked_transfers",
+          "locked_exit",
+          "refund_at_risk",
+          "per_identity_limit",
+          "owner_discretionary_timing",
+          "lp_formed",
+          "wash_trading",
+          "open_code_documents_risks",
+          "team_non_anonymous",
+          "independent_audit",
+          "liquidity_wbnb",
+          "paid_shares_sold",
+          "has_market_price"
+        ]
+      }
+    },
+    "0x8966f4867ce1244b3eea88338f7055d17edfe576": {
+      "id": 1,
+      "contract": "0x8966f4867ce1244b3eea88338f7055d17edfe576",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-21T09:42:15.413848+00:00",
+      "status": "UNVERIFIED",
+      "verification": {
+        "checked_at": "2026-12-21T09:42:15.423165+00:00",
+        "sourcify": null,
+        "total_supply": null,
+        "free_left": null,
+        "quota_left": null,
+        "mint_price": null,
+        "paused": null,
+        "owner": null,
+        "status": "OK"
+      },
+      "score": {
+        "scored_at": "2026-12-21T09:42:31.189295+00:00",
         "total": 0,
         "categories": {
           "security": 0,
