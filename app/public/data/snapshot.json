@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T16:04:35.559171+00:00",
-  "generated_at_wib": "2026-12-22T23:04:35.559171+07:00",
+  "generated_at": "2026-12-22T21:27:58.717516+00:00",
+  "generated_at_wib": "2026-12-23T04:27:58.717516+07:00",
   "sources": {
     "x": {
-      "status": "ok",
+      "status": "error",
       "addresses": 0,
-      "error": null
+      "error": "public page fetch failed (empty response — X likely blocked the request; no login used)"
     },
     "telegram:agentidcall": {
       "status": "ok",
@@ -19,7 +19,7 @@
     },
     "telegram:airdropfind": {
       "status": "ok",
-      "addresses": 2,
+      "addresses": 1,
       "error": null
     },
     "telegram:AIRDROPSATSETT": {
@@ -30,18 +30,18 @@
   },
   "leads": [
     {
-      "id": 2,
+      "id": 1,
       "contract": "0xf5d815073a83835ff2dd213bb5e81e096e6ba1ff",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-22T16:04:21.318306+00:00",
+      "first_seen": "2026-12-22T21:27:42.976865+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-22T16:04:21.318668+00:00"
+      "last_checked_at": "2026-12-22T21:27:42.978474+00:00"
     },
     {
       "id": 1,
@@ -2705,15 +2705,15 @@
       }
     },
     "0xf5d815073a83835ff2dd213bb5e81e096e6ba1ff": {
-      "id": 2,
+      "id": 1,
       "contract": "0xf5d815073a83835ff2dd213bb5e81e096e6ba1ff",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-22T16:04:21.318306+00:00",
+      "first_seen": "2026-12-22T21:27:42.976865+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-22T16:04:21.318668+00:00",
+        "checked_at": "2026-12-22T21:27:42.978474+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -2724,7 +2724,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-22T16:04:35.490665+00:00",
+        "scored_at": "2026-12-22T21:27:58.652133+00:00",
         "total": 0,
         "categories": {
           "security": 0,
