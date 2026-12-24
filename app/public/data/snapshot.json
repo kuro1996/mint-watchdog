@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T14:59:58.276938+00:00",
-  "generated_at_wib": "2026-12-24T21:59:58.276938+07:00",
+  "generated_at": "2026-12-24T20:33:35.247911+00:00",
+  "generated_at_wib": "2026-12-25T03:33:35.247911+07:00",
   "sources": {
     "x": {
       "status": "error",
@@ -19,7 +19,7 @@
     },
     "telegram:airdropfind": {
       "status": "ok",
-      "addresses": 0,
+      "addresses": 2,
       "error": null
     },
     "telegram:AIRDROPSATSETT": {
@@ -31,17 +31,31 @@
   "leads": [
     {
       "id": 2,
-      "contract": "0xe48a1002579c076138ae5ee091f131bd60d86589",
+      "contract": "0x230fb2bdf56ba664c0f845d219ed01ac8b040f9d",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-23T15:29:21.477787+00:00",
+      "first_seen": "2026-12-24T20:33:25.940434+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-23T15:29:21.478144+00:00"
+      "last_checked_at": "2026-12-24T20:33:25.941398+00:00"
+    },
+    {
+      "id": 1,
+      "contract": "0xe48a1002579c076138ae5ee091f131bd60d86589",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-24T20:33:13.435518+00:00",
+      "status": "UNVERIFIED",
+      "score_total": 0,
+      "score_verdict": "NEEDS_HUMAN",
+      "free_left": null,
+      "quota_left": null,
+      "last_checked_at": "2026-12-24T20:33:13.739022+00:00"
     },
     {
       "id": 1,
@@ -2843,15 +2857,15 @@
       }
     },
     "0xe48a1002579c076138ae5ee091f131bd60d86589": {
-      "id": 2,
+      "id": 1,
       "contract": "0xe48a1002579c076138ae5ee091f131bd60d86589",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-23T15:29:21.477787+00:00",
+      "first_seen": "2026-12-24T20:33:13.435518+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-23T15:29:21.478144+00:00",
+        "checked_at": "2026-12-24T20:33:13.739022+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -2862,7 +2876,62 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-23T15:29:37.565434+00:00",
+        "scored_at": "2026-12-24T20:33:25.938792+00:00",
+        "total": 0,
+        "categories": {
+          "security": 0,
+          "investor_protection": 0,
+          "anti_manipulation": 0,
+          "transparency": 0,
+          "market_viability": 0
+        },
+        "verdict": "NEEDS_HUMAN",
+        "hard_cap_applied": false,
+        "reasons": [],
+        "missing": [
+          "sourcify_exact_match",
+          "upgradeable",
+          "owner_live",
+          "has_pause",
+          "identity_gated",
+          "drainable_escrow",
+          "blocked_transfers",
+          "locked_exit",
+          "refund_at_risk",
+          "per_identity_limit",
+          "owner_discretionary_timing",
+          "lp_formed",
+          "wash_trading",
+          "open_code_documents_risks",
+          "team_non_anonymous",
+          "independent_audit",
+          "liquidity_wbnb",
+          "paid_shares_sold",
+          "has_market_price"
+        ]
+      }
+    },
+    "0x230fb2bdf56ba664c0f845d219ed01ac8b040f9d": {
+      "id": 2,
+      "contract": "0x230fb2bdf56ba664c0f845d219ed01ac8b040f9d",
+      "name": null,
+      "source": "telegram:airdropfind",
+      "source_url": "https://t.me/s/airdropfind",
+      "first_seen": "2026-12-24T20:33:25.940434+00:00",
+      "status": "UNVERIFIED",
+      "verification": {
+        "checked_at": "2026-12-24T20:33:25.941398+00:00",
+        "sourcify": null,
+        "total_supply": null,
+        "free_left": null,
+        "quota_left": null,
+        "mint_price": null,
+        "paused": null,
+        "owner": null,
+        "status": "OK"
+      },
+      "score": {
+        "scored_at": "2026-12-24T20:33:35.168753+00:00",
         "total": 0,
         "categories": {
           "security": 0,
