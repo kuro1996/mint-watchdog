@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T07:23:06.979275+00:00",
-  "generated_at_wib": "2026-12-25T14:23:06.979275+07:00",
+  "generated_at": "2026-12-25T14:59:56.904675+00:00",
+  "generated_at_wib": "2026-12-25T21:59:56.904675+07:00",
   "sources": {
     "x": {
       "status": "error",
@@ -19,7 +19,7 @@
     },
     "telegram:airdropfind": {
       "status": "ok",
-      "addresses": 3,
+      "addresses": 1,
       "error": null
     },
     "telegram:AIRDROPSATSETT": {
@@ -30,18 +30,18 @@
   },
   "leads": [
     {
-      "id": 3,
+      "id": 1,
       "contract": "0x8a203d5a871522be99982e4aabafc577424376b2",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-25T07:22:56.948096+00:00",
+      "first_seen": "2026-12-25T14:59:39.261519+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-25T07:22:56.948764+00:00"
+      "last_checked_at": "2026-12-25T14:59:39.274588+00:00"
     },
     {
       "id": 2,
@@ -2981,15 +2981,15 @@
       }
     },
     "0x8a203d5a871522be99982e4aabafc577424376b2": {
-      "id": 3,
+      "id": 1,
       "contract": "0x8a203d5a871522be99982e4aabafc577424376b2",
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-25T07:22:56.948096+00:00",
+      "first_seen": "2026-12-25T14:59:39.261519+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-25T07:22:56.948764+00:00",
+        "checked_at": "2026-12-25T14:59:39.274588+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3000,7 +3000,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-25T07:23:06.916352+00:00",
+        "scored_at": "2026-12-25T14:59:56.828391+00:00",
         "total": 0,
         "categories": {
           "security": 0,
