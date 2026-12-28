@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T12:06:00.194187+00:00",
-  "generated_at_wib": "2026-12-28T19:06:00.194187+07:00",
+  "generated_at": "2026-12-28T22:25:53.252668+00:00",
+  "generated_at_wib": "2026-12-29T05:25:53.252668+07:00",
   "sources": {
     "x": {
-      "status": "ok",
+      "status": "error",
       "addresses": 0,
-      "error": null
+      "error": "public page fetch failed (empty response — X likely blocked the request; no login used)"
     },
     "telegram:agentidcall": {
       "status": "ok",
