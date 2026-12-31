@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T22:30:37.096310+00:00",
-  "generated_at_wib": "2026-12-31T05:30:37.096310+07:00",
+  "generated_at": "2026-12-31T03:00:10.668903+00:00",
+  "generated_at_wib": "2026-12-31T10:00:10.668903+07:00",
   "sources": {
     "x": {
       "status": "error",
@@ -35,13 +35,13 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-30T22:30:28.774007+00:00",
+      "first_seen": "2026-12-31T02:59:56.348569+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-30T22:30:28.774684+00:00"
+      "last_checked_at": "2026-12-31T02:59:56.349534+00:00"
     },
     {
       "id": 5,
@@ -49,13 +49,13 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-30T22:30:20.128222+00:00",
+      "first_seen": "2026-12-31T02:59:40.269262+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-30T22:30:20.128967+00:00"
+      "last_checked_at": "2026-12-31T02:59:40.270147+00:00"
     },
     {
       "id": 4,
@@ -63,13 +63,13 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-30T22:30:11.480386+00:00",
+      "first_seen": "2026-12-31T02:59:25.348369+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-30T22:30:11.481141+00:00"
+      "last_checked_at": "2026-12-31T02:59:25.349162+00:00"
     },
     {
       "id": 3,
@@ -77,13 +77,13 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-30T22:30:02.387787+00:00",
+      "first_seen": "2026-12-31T02:59:11.196245+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-30T22:30:02.388575+00:00"
+      "last_checked_at": "2026-12-31T02:59:11.197042+00:00"
     },
     {
       "id": 2,
@@ -91,13 +91,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-30T22:29:52.358291+00:00",
+      "first_seen": "2026-12-31T02:58:55.221245+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-30T22:29:52.358962+00:00"
+      "last_checked_at": "2026-12-31T02:58:55.222043+00:00"
     },
     {
       "id": 1,
@@ -105,13 +105,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-30T22:29:39.819107+00:00",
+      "first_seen": "2026-12-31T02:58:35.156863+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-30T22:29:39.820367+00:00"
+      "last_checked_at": "2026-12-31T02:58:35.209018+00:00"
     },
     {
       "id": 4,
@@ -3139,10 +3139,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-30T22:29:52.358291+00:00",
+      "first_seen": "2026-12-31T02:58:55.221245+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-30T22:29:52.358962+00:00",
+        "checked_at": "2026-12-31T02:58:55.222043+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3153,7 +3153,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-30T22:30:02.386207+00:00",
+        "scored_at": "2026-12-31T02:59:11.194383+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3194,10 +3194,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-30T22:29:39.819107+00:00",
+      "first_seen": "2026-12-31T02:58:35.156863+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-30T22:29:39.820367+00:00",
+        "checked_at": "2026-12-31T02:58:35.209018+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3208,7 +3208,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-30T22:29:52.356736+00:00",
+        "scored_at": "2026-12-31T02:58:55.073962+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3249,10 +3249,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-30T22:30:02.387787+00:00",
+      "first_seen": "2026-12-31T02:59:11.196245+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-30T22:30:02.388575+00:00",
+        "checked_at": "2026-12-31T02:59:11.197042+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3263,7 +3263,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-30T22:30:11.478192+00:00",
+        "scored_at": "2026-12-31T02:59:25.346767+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3359,10 +3359,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-30T22:30:11.480386+00:00",
+      "first_seen": "2026-12-31T02:59:25.348369+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-30T22:30:11.481141+00:00",
+        "checked_at": "2026-12-31T02:59:25.349162+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3373,7 +3373,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-30T22:30:20.126632+00:00",
+        "scored_at": "2026-12-31T02:59:40.267558+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3414,10 +3414,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-30T22:30:20.128222+00:00",
+      "first_seen": "2026-12-31T02:59:40.269262+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-30T22:30:20.128967+00:00",
+        "checked_at": "2026-12-31T02:59:40.270147+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3428,7 +3428,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-30T22:30:28.772500+00:00",
+        "scored_at": "2026-12-31T02:59:56.287762+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3469,10 +3469,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-30T22:30:28.774007+00:00",
+      "first_seen": "2026-12-31T02:59:56.348569+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-30T22:30:28.774684+00:00",
+        "checked_at": "2026-12-31T02:59:56.349534+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3483,7 +3483,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-30T22:30:37.033911+00:00",
+        "scored_at": "2026-12-31T03:00:10.589525+00:00",
         "total": 0,
         "categories": {
           "security": 0,
