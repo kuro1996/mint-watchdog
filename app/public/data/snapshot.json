@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T18:02:32.716673+00:00",
-  "generated_at_wib": "2027-01-01T01:02:32.716673+07:00",
+  "generated_at": "2026-12-31T23:36:55.790022+00:00",
+  "generated_at_wib": "2027-01-01T06:36:55.790022+07:00",
   "sources": {
     "x": {
       "status": "error",
@@ -35,13 +35,13 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-31T18:02:24.607800+00:00",
+      "first_seen": "2026-12-31T23:36:39.315707+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-31T18:02:24.608593+00:00"
+      "last_checked_at": "2026-12-31T23:36:39.316451+00:00"
     },
     {
       "id": 4,
@@ -49,13 +49,13 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-31T18:02:16.832994+00:00",
+      "first_seen": "2026-12-31T23:36:19.320898+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-31T18:02:16.833848+00:00"
+      "last_checked_at": "2026-12-31T23:36:19.321763+00:00"
     },
     {
       "id": 3,
@@ -63,13 +63,13 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-31T18:02:09.040947+00:00",
+      "first_seen": "2026-12-31T23:36:02.343351+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-31T18:02:09.041708+00:00"
+      "last_checked_at": "2026-12-31T23:36:02.344077+00:00"
     },
     {
       "id": 2,
@@ -77,13 +77,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-31T18:02:00.005657+00:00",
+      "first_seen": "2026-12-31T23:35:44.409060+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-31T18:02:00.007945+00:00"
+      "last_checked_at": "2026-12-31T23:35:44.409791+00:00"
     },
     {
       "id": 1,
@@ -91,13 +91,13 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-31T18:01:47.717787+00:00",
+      "first_seen": "2026-12-31T23:35:23.972755+00:00",
       "status": "UNVERIFIED",
       "score_total": 0,
       "score_verdict": "NEEDS_HUMAN",
       "free_left": null,
       "quota_left": null,
-      "last_checked_at": "2026-12-31T18:01:47.719025+00:00"
+      "last_checked_at": "2026-12-31T23:35:23.974031+00:00"
     },
     {
       "id": 3,
@@ -3084,10 +3084,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-31T18:02:24.607800+00:00",
+      "first_seen": "2026-12-31T23:36:39.315707+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-31T18:02:24.608593+00:00",
+        "checked_at": "2026-12-31T23:36:39.316451+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3098,7 +3098,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-31T18:02:32.619311+00:00",
+        "scored_at": "2026-12-31T23:36:55.700315+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3139,10 +3139,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-31T18:02:00.005657+00:00",
+      "first_seen": "2026-12-31T23:35:44.409060+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-31T18:02:00.007945+00:00",
+        "checked_at": "2026-12-31T23:35:44.409791+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3153,7 +3153,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-31T18:02:09.038305+00:00",
+        "scored_at": "2026-12-31T23:36:02.341788+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3194,10 +3194,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2026-12-31T18:01:47.717787+00:00",
+      "first_seen": "2026-12-31T23:35:23.972755+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-31T18:01:47.719025+00:00",
+        "checked_at": "2026-12-31T23:35:23.974031+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3208,7 +3208,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-31T18:02:00.003880+00:00",
+        "scored_at": "2026-12-31T23:35:44.406802+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3414,10 +3414,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-31T18:02:09.040947+00:00",
+      "first_seen": "2026-12-31T23:36:02.343351+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-31T18:02:09.041708+00:00",
+        "checked_at": "2026-12-31T23:36:02.344077+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3428,7 +3428,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-31T18:02:16.831430+00:00",
+        "scored_at": "2026-12-31T23:36:19.319111+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3469,10 +3469,10 @@
       "name": null,
       "source": "telegram:airdropfind",
       "source_url": "https://t.me/s/airdropfind",
-      "first_seen": "2026-12-31T18:02:16.832994+00:00",
+      "first_seen": "2026-12-31T23:36:19.320898+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2026-12-31T18:02:16.833848+00:00",
+        "checked_at": "2026-12-31T23:36:19.321763+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3483,7 +3483,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2026-12-31T18:02:24.606310+00:00",
+        "scored_at": "2026-12-31T23:36:39.314118+00:00",
         "total": 0,
         "categories": {
           "security": 0,
