@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T04:03:30.152630+00:00",
-  "generated_at_wib": "2027-01-01T11:03:30.152630+07:00",
+  "generated_at": "2027-01-01T12:47:32.629404+00:00",
+  "generated_at_wib": "2027-01-01T19:47:32.629404+07:00",
   "sources": {
     "x": {
       "status": "error",
@@ -19,7 +19,7 @@
     },
     "telegram:airdropfind": {
       "status": "ok",
-      "addresses": 1,
+      "addresses": 0,
       "error": null
     },
     "telegram:AIRDROPSATSETT": {
@@ -29,6 +29,34 @@
     }
   },
   "leads": [
+    {
+      "id": 2,
+      "contract": "0xadac839de3248d4fe969ba5797e2e273ce111ff5",
+      "name": null,
+      "source": "telegram:agentidcall",
+      "source_url": "https://t.me/s/agentidcall",
+      "first_seen": "2027-01-01T12:47:19.543511+00:00",
+      "status": "UNVERIFIED",
+      "score_total": 0,
+      "score_verdict": "NEEDS_HUMAN",
+      "free_left": null,
+      "quota_left": null,
+      "last_checked_at": "2027-01-01T12:47:19.544261+00:00"
+    },
+    {
+      "id": 1,
+      "contract": "0x81c999fb638bbc363cc1b20014398b6eac2a4c8e",
+      "name": null,
+      "source": "telegram:agentidcall",
+      "source_url": "https://t.me/s/agentidcall",
+      "first_seen": "2027-01-01T12:47:02.103100+00:00",
+      "status": "UNVERIFIED",
+      "score_total": 0,
+      "score_verdict": "NEEDS_HUMAN",
+      "free_left": null,
+      "quota_left": null,
+      "last_checked_at": "2027-01-01T12:47:02.104427+00:00"
+    },
     {
       "id": 3,
       "contract": "0x8a203d5a871522be99982e4aabafc577424376b2",
@@ -42,34 +70,6 @@
       "free_left": null,
       "quota_left": null,
       "last_checked_at": "2027-01-01T04:03:22.211703+00:00"
-    },
-    {
-      "id": 2,
-      "contract": "0xadac839de3248d4fe969ba5797e2e273ce111ff5",
-      "name": null,
-      "source": "telegram:agentidcall",
-      "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2027-01-01T04:03:13.568234+00:00",
-      "status": "UNVERIFIED",
-      "score_total": 0,
-      "score_verdict": "NEEDS_HUMAN",
-      "free_left": null,
-      "quota_left": null,
-      "last_checked_at": "2027-01-01T04:03:13.569015+00:00"
-    },
-    {
-      "id": 1,
-      "contract": "0x81c999fb638bbc363cc1b20014398b6eac2a4c8e",
-      "name": null,
-      "source": "telegram:agentidcall",
-      "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2027-01-01T04:03:02.085569+00:00",
-      "status": "UNVERIFIED",
-      "score_total": 0,
-      "score_verdict": "NEEDS_HUMAN",
-      "free_left": null,
-      "quota_left": null,
-      "last_checked_at": "2027-01-01T04:03:02.088167+00:00"
     },
     {
       "id": 4,
@@ -3139,10 +3139,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2027-01-01T04:03:13.568234+00:00",
+      "first_seen": "2027-01-01T12:47:19.543511+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2027-01-01T04:03:13.569015+00:00",
+        "checked_at": "2027-01-01T12:47:19.544261+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3153,7 +3153,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2027-01-01T04:03:22.209242+00:00",
+        "scored_at": "2027-01-01T12:47:32.561414+00:00",
         "total": 0,
         "categories": {
           "security": 0,
@@ -3194,10 +3194,10 @@
       "name": null,
       "source": "telegram:agentidcall",
       "source_url": "https://t.me/s/agentidcall",
-      "first_seen": "2027-01-01T04:03:02.085569+00:00",
+      "first_seen": "2027-01-01T12:47:02.103100+00:00",
       "status": "UNVERIFIED",
       "verification": {
-        "checked_at": "2027-01-01T04:03:02.088167+00:00",
+        "checked_at": "2027-01-01T12:47:02.104427+00:00",
         "sourcify": null,
         "total_supply": null,
         "free_left": null,
@@ -3208,7 +3208,7 @@
         "status": "OK"
       },
       "score": {
-        "scored_at": "2027-01-01T04:03:13.566558+00:00",
+        "scored_at": "2027-01-01T12:47:19.541150+00:00",
         "total": 0,
         "categories": {
           "security": 0,
